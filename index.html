@@ -324,6 +324,63 @@ nav a:hover { background: #272033; }
 .footer .button.secondary:hover { color: #21132e; background: #e8d8fb; }
 :focus-visible { outline-color: #c6a3ff; }
 
+
+/* Depth and motion */
+html, body { overflow-x: clip; }
+.stage { position: relative; isolation: isolate; }
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 1px solid #dfc6ff52;
+  border-radius: 50%;
+  right: -8%;
+  top: -12%;
+  box-shadow: 0 0 0 22px #c7a6ff0c, 0 0 0 48px #d8c1ff0b, 0 0 45px #ad75ff22;
+}
+.stage::after {
+  width: 33%;
+  right: auto;
+  top: auto;
+  left: -7%;
+  bottom: -13%;
+  border-color: #d4baff42;
+}
+.case-art { transform-style: preserve-3d; overflow: hidden; }
+.case-media video {
+  transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+  box-shadow: 0 24px 35px -20px #090410bd;
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+.case:hover .case-media video, .case:focus-within .case-media video {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-5px);
+  box-shadow: 0 32px 45px -20px #090410d0;
+}
+.lead-lab { perspective: 1100px; overflow: hidden; }
+.lead-lab .lab-result {
+  transform: rotateY(-4deg) rotateX(2deg);
+  box-shadow: 0 22px 38px -22px #06030ebd;
+  transition: transform 350ms ease;
+}
+.lead-lab:focus-within .lab-result, .lead-lab:hover .lab-result {
+  transform: rotateY(0deg) rotateX(0deg) translateY(-3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stage::before { animation: orbit-lines 11s ease-in-out infinite alternate; }
+  .stage::after { animation: orbit-lines 13s ease-in-out infinite alternate-reverse; }
+  @keyframes orbit-lines {
+    from { transform: perspective(600px) rotateX(58deg) rotateY(-18deg) rotateZ(0deg) scale(.9); }
+    to { transform: perspective(600px) rotateX(28deg) rotateY(25deg) rotateZ(110deg) scale(1.08); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage::before, .stage::after { animation: none; }
+  .case-media video, .lead-lab .lab-result { transform: none !important; }
+}
+
 </style>
 </head>
 <body id="home">
