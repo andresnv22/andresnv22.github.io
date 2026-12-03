@@ -3,731 +3,1330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Andrés Núñez builds conversational bots, alerts, and integrations that automate everyday tasks.">
-<meta property="og:title" content="Andrés Núñez | Bots and business automation">
-<meta property="og:description" content="Appointment assistants, lead capture, web scraping and workflow integrations.">
+<meta name="description" content="Andrés Núñez builds custom bots, scrapers, and workflow automations that save hours of manual work.">
+<meta property="og:title" content="Andrés Núñez · Automation & Bot Developer">
+<meta property="og:description" content="Custom appointment bots, web scrapers, and API integrations built to save time and capture leads.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://andresnv22.github.io/assets/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f6f0">
-<title>Andrés Núñez · Bots &amp; Automation</title>
+<meta name="theme-color" content="#ffffff">
+<title>Andrés Núñez · Automation &amp; Bot Developer</title>
 <style>
 :root {
   color-scheme: light;
-  --paper: #f2f5ef; --ink: #12251f; --muted: #4d5b52; --line: #c7d5cb;
-  --forest: #123b30; --lime: #d4fb78; --radius: 28px;
-  font-family: Inter, "Helvetica Neue", system-ui, sans-serif;
+  --bg: #ffffff;
+  --surface: #f8f9fa;
+  --ink: #0f1115;
+  --muted: #525866;
+  --line: #e4e6eb;
+  --accent: #0f1115;
+  --accent-hover: #272b33;
+  --green: #0d7a4f;
+  --green-soft: #eaf7f1;
+  --radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
 }
-*, *::before, *::after { box-sizing: border-box; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
-  background: radial-gradient(ellipse 760px 480px at 6% 140px, #eaf0db, transparent), var(--paper);
+  background: var(--bg);
   color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
 a { color: inherit; }
-:focus-visible { outline: 3px solid #597c24; outline-offset: 4px; }
-button { font: inherit; cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 p { line-height: 1.6; }
-.wrap { width: min(1180px, calc(100% - 96px)); margin-inline: auto; }
-.skip { position: fixed; top: 8px; left: 8px; padding: 12px; background: white; z-index: 2; transform: translateY(-150%); }
+button { font: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  z-index: 20;
+  transform: translateY(-160%);
+}
 .skip:focus { transform: none; }
-.header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 22px; border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; text-decoration: none; font-weight: 750; }
-.monogram { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--lime); background: var(--forest); font-size: .77rem; letter-spacing: -.03em; }
-.language-toggle { min-width:44px; min-height:44px; border:1px solid #8c9a90; border-radius:99px; background:transparent; font-weight:700; }
-nav { display: flex; gap: 3px; }
-nav a { display: flex; align-items: center; min-height: 44px; padding-inline: clamp(8px, 1.5vw, 17px); border-radius: 99px; text-decoration: none; font-weight: 650; }
-nav a:hover { background: #e5ecdc; }
-.text-link:hover { text-decoration-thickness: 2px; }
-.hero { display: grid; grid-template-columns: 1.13fr .87fr; align-items: center; gap: clamp(28px, 5vw, 78px); padding-block: clamp(62px, 8.4vw, 116px) clamp(66px, 8vw, 112px); }
-.eyebrow { font: 700 .73rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-.hero h1 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); line-height: .95; letter-spacing: -.087em; margin-block: 20px 25px; font-weight: 760; }
-.hero h1 span { display: block; color: #275845; }
-.intro { color: var(--muted); max-width: 40ch; font-size: clamp(1rem, 1.55vw, 1.23rem); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
-.button { display: inline-flex; align-items: center; justify-content: center; gap: .7em; min-height: 48px; padding: 10px 18px; border: 1px solid transparent; border-radius: 99px; font-weight: 750; text-decoration: none; background: var(--lime); color: var(--ink); }
-.button:hover { background: #e3ffa6; }
-.button.secondary { background: transparent; color: var(--ink); border-color: #8c9a90; }
-.button.secondary:hover { background: #e7ede1; }
-.stage { border: 1px solid #3c6049; border-radius: var(--radius); background-color: var(--forest); background-image: radial-gradient(at 100% 0%, #487455, transparent 72%), radial-gradient(#9abf9a55 1px, transparent 1px); background-size: auto, 18px 18px; box-shadow: 0 22px 52px -30px #123b307a; color: #eef5ec; padding: clamp(18px, 3vw, 38px); }
-.stage { transform-style: preserve-3d; transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 250ms ease, box-shadow 250ms ease; }
-.stage .chat { transform: translateZ(22px); }
-.stage-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 12px; font-size: .79rem; font-weight: 700; }
-.stage-label > span { display: flex; align-items: center; gap: 7px; }
-.stage-label > span::before { content: ""; width: 7px; height: 7px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 4px #d4fb7829; }
-.stage-label a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; text-underline-offset: .2em; }
-.stage-label a:focus-visible, .footer a:focus-visible { outline-color: var(--lime); }
-.chat { background: #f8fbf5; color: var(--ink); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 45px #081a1370; }
-.chat-head { padding: 13px 16px; border-bottom: 1px solid #dce7dc; display: flex; align-items: center; gap: 10px; font-weight: 750; }
-.chat-avatar { background: #deeddb; color: #224835; display: grid; place-items: center; border-radius: 10px; width: 33px; height: 33px; font-size: .73rem; }
-.messages { display: grid; gap: 10px; padding: 15px; font-size: .88rem; align-content: start; min-height: 157px; }
-.message { max-width: 90%; width: fit-content; padding: 9px 12px; border-radius: 11px 11px 11px 3px; background: #eaf0e7; line-height: 1.4; }
-.message.you { justify-self: end; background: #d8f5b3; border-radius: 11px 11px 3px 11px; }
-.chat-actions { padding: 0 15px 15px; display: flex; flex-wrap: wrap; gap: 7px; }
-.chat-actions button { padding: 8px 12px; min-height: 44px; background: #fff; color: #244732; border: 1px solid #7c9b83; border-radius: 9px; font-size: .84rem; font-weight: 700; }
-.chat-actions button:hover { background: #eaf4df; }
-.stage-foot { margin-top: 15px; font-size: .75rem; color: #d5e7d9; }
-.section { padding-block: clamp(51px, 7vw, 96px); border-top: 1px solid var(--line); }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 30px; }
-.section h2 { font-size: clamp(2.7rem, 6.5vw, 5.4rem); letter-spacing: -.08em; line-height: .95; margin-top: 8px; }
-.services { border-top: 1px solid var(--line); padding-block: clamp(36px, 6vw, 74px); }
-.services h2 { font-size: clamp(2rem, 4vw, 3.45rem); letter-spacing: -.065em; line-height: 1; margin-bottom: 22px; }
-.service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
-.service-list li { border: 1px solid var(--line); background: #fcfcf7; border-radius: 16px; padding: clamp(16px, 2.3vw, 27px); }
-.service-list li { transition: transform 280ms ease, box-shadow 280ms ease; }
-.service-list h3 { font-size: 1.12rem; margin-bottom: 8px; letter-spacing: -.025em; }
-.service-list p { color: var(--muted); font-size: .95rem; }
-.services-intro { color: var(--muted); max-width: 58ch; margin: -8px 0 24px; }
-.business-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.business-examples span { background: #e7efde; border-radius: 99px; padding: 8px 13px; font-size: .9rem; color: #244732; }
-.video-demo { padding-block: clamp(45px, 7vw, 90px); border-top: 1px solid var(--line); display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; }
-.video-demo h2, .faq h2 { font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.07em; margin: 10px 0 18px; }
-.video-demo p:not(.eyebrow), .faq p { color: var(--muted); }
-.video-demo video { display: block; width: 100%; border-radius: 18px; background: #173b30; box-shadow: 0 18px 40px -26px #17241f80; }
-.faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; }
-.faq details { margin: 0; }
-.faq summary { width: 100%; padding: 17px 4px; }
-.faq details p { padding: 0 4px 18px; }
-.case-note { margin-top: 16px; }
-.case-note strong { color: var(--ink); }
-.process { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; }
-.process h2 { font-size: clamp(2.3rem, 5vw, 4.5rem); letter-spacing: -.07em; line-height: 1; }
-.process ol { list-style: none; margin: 0; padding: 0; }
-.process li { border-top: 1px solid var(--line); padding: 18px 0; }
-.process h3 { font-size: 1.1rem; margin-bottom: 4px; }
-.process p { color: var(--muted); }
-.case { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 18px; background: #fcfcf7; box-shadow: 0 10px 26px -24px #17241f60; }
-.case-body, .case-art { padding: clamp(22px, 4vw, 48px); }
-.case-body { align-self: center; }
-.case h3 { font-size: clamp(1.8rem, 3.4vw, 3.1rem); line-height: 1; letter-spacing: -.057em; margin-block: 10px 14px; }
-.case-body > p:not(.eyebrow), .case details p, .about p:not(.eyebrow) { color: var(--muted); max-width: 58ch; }
-.tags { display: flex; flex-wrap: wrap; list-style: none; gap: 6px; padding: 0; margin: 18px 0 9px; }
-.tags li { padding: 5px 9px; border: 1px solid var(--line); border-radius: 5px; font: 600 .73rem/1.3 ui-monospace, monospace; }
-details { border-top: 1px solid var(--line); margin-top: 18px; }
-summary { width: fit-content; min-height: 44px; padding-block: 12px; cursor: pointer; font-weight: 750; }
-details p { padding-bottom: 10px; }
-.case-art { display: grid; place-items: center; background-color: #dce8ce; background-image: radial-gradient(ellipse at 78% 12%, #fff9, transparent 68%), repeating-linear-gradient(145deg, #17241f0b 0 1px, transparent 1px 17px); }
-.case:nth-of-type(2) .case-art { background-color: #dde2f6; }
-.case:nth-of-type(3) .case-art { background-color: #f1dfbc; }
-.preview { width: min(100%, 385px); border-radius: 17px; padding: clamp(14px, 2vw, 24px); background: #fff; border: 1px solid #d6dcd2; box-shadow: 0 20px 36px -17px #17241f4a, 0 0 0 6px #fff6; }
-.case-art { perspective: 1000px; }
-.case-media { align-content: center; gap: 12px; }
-.case-media video, .more-work video { width: 100%; display: block; border-radius: 14px; background: #173b30; }
-.case-media > p { font-size: .85rem; color: #34463a; }
-.more-work { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px; align-items: center; }
-.more-work h2 { margin-bottom: 16px; }
-.more-work p:not(.eyebrow) { color: var(--muted); }
-.preview { transform: rotateX(3deg) rotateY(-5deg); transition: transform 400ms ease, box-shadow 400ms ease; }
-.preview-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; }
-.preview .eyebrow { font-size: .67rem; }
-.preview-status { color: #244732; background: #eaf2df; border-radius: 99px; font-size: .72rem; font-weight: 700; padding: 5px 8px; }
-.preview strong { display: block; font-size: clamp(1.18rem, 2.6vw, 1.65rem); letter-spacing: -.045em; margin-block: 14px; }
-.preview .route { display: flex; align-items: center; gap: 14px; justify-content: space-between; }
-.route small { display: block; color: var(--muted); font-size: .75rem; letter-spacing: 0; }
-.route-line { color: #5e6d60; flex: 1; text-align: center; }
-.preview > p:last-child { color: var(--muted); font-size: .86rem; padding-top: 9px; border-top: 1px solid #e0e5dc; }
-.radar-preview { margin: 0; width: min(100%, 385px); }
-.radar-preview .preview { width: 100%; }
-.radar-preview figcaption { color: #373e57; margin-top: 13px; font-size: .78rem; }
-.alert-caption { color: var(--muted); font-size: .86rem; }
-.case .service { margin-top: 12px; padding-inline-start: 11px; border-inline-start: 3px solid #a4bd84; font-size: .92rem; }
- .lead-lab { background: #123b30; color: #fff; border-radius: 28px; padding: clamp(22px, 4vw, 48px); display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
-.lead-lab h3 { font-size: clamp(1.9rem, 3vw, 2.8rem); line-height: 1; letter-spacing: -.05em; margin: 12px 0; }
-.lead-lab p { color: #dceadf; }
-.lab-form { display: grid; gap: 12px; margin-top: 22px; }
-.lab-form label { font-weight: 700; font-size: .9rem; }
-.lab-form select { width: 100%; min-height: 48px; border: 1px solid #bdd1c0; border-radius: 10px; background: #fff; color: #18392d; padding: 10px 12px; font: inherit; }
-.lab-form .button { width: fit-content; }
-.lab-result { background: #f8fbf5; color: #17241f; border-radius: 17px; padding: clamp(18px, 3vw, 28px); min-height: 200px; }
-.lab-result p { color: #4d5b52; }
-.lab-result strong { display: block; margin: 7px 0; font-size: 1.3rem; }
-.lab-flow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.lab-flow span { border-radius: 8px; background: #e1edda; padding: 7px 10px; color: #244732; font-size: .83rem; font-weight: 700; }
-.lab-note { margin-top: 13px; font-size: .8rem; }
-@media (max-width: 700px) { .lead-lab { grid-template-columns: 1fr; gap: 22px; } }
-.footer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
-.about { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 25px; }
-.about .tags { margin-bottom: 0; }
-.footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 16px; background: radial-gradient(ellipse at 100% 0%, #39694c, transparent 75%), var(--forest); color: #fff; border-radius: var(--radius) var(--radius) 0 0; padding: clamp(24px, 5vw, 52px); }
-.footer h2 { font-size: clamp(1.8rem, 4vw, 3.4rem); letter-spacing: -.06em; line-height: 1; margin-bottom: 10px; }
-.footer .button.secondary { color: #fff; border-color: #b7c9ba; }
-.footer .button.secondary:hover { color: #17241f; }
-.footer p { color: #dce9df; max-width: 46ch; }
-.text-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; }
-@media (max-width: 900px) {
-  .wrap { width: calc(100% - 56px); }
-  .hero { grid-template-columns: 1fr 1fr; gap: 26px; }
-  .hero h1 { font-size: clamp(3rem, 6vw, 5rem); }
-}
-@media (max-width: 700px) {
-  .wrap { width: calc(100% - 36px); }
-  .hero, .case, .about, .service-list, .process, .video-demo, .faq, .more-work { grid-template-columns: 1fr; }
-  .process { gap: 24px; }
-  .hero { gap: 32px; padding-block: 51px 56px; }
-  .hero h1 { font-size: clamp(2.7rem, 10vw, 4.5rem); }
-  .section-head { display: block; }
-  .case-art { min-height: 178px; }
-}
-@media (max-width: 600px) {
-  .header { flex-wrap: wrap; padding-block: 12px; gap: 6px 18px; }
-  nav a { font-size: .88rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  .hero > div:first-child { animation: enter 700ms both; }
-  .stage { animation: enter 850ms 100ms both; }
-  .service-list li:hover { transform: translateY(-6px); box-shadow: 0 18px 30px -22px #123b30a0; }
-  .case:hover .preview, .case:focus-within .preview { transform: rotateX(0deg) rotateY(0deg) translateY(-5px); box-shadow: 0 28px 42px -20px #17241f70, 0 0 0 6px #fff6; }
-  @keyframes enter { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .stage, .stage .chat, .preview { transform: none; }
-}
-@media print {
-  .wrap { width: 100%; }
-  nav, .actions, .chat-actions { display: none; }
-  .hero, .section { padding-block: 25px; }
-  .case, .hero, .footer { break-inside: avoid; }
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
 }
 
-/* Visual system */
-:root {
-  --paper: #f7f8f6;
-  --ink: #172622;
-  --muted: #53635c;
-  --line: #d9e0d9;
-  --forest: #173f34;
-  --lime: #c7ebaa;
-  --radius: 20px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-body { background: var(--paper); }
-.wrap { width: min(1200px, calc(100% - 96px)); }
-.header { min-height: 92px; padding-block: 18px; gap: 20px; }
-.brand { margin-right: auto; letter-spacing: -.035em; font-size: 1.05rem; }
-.monogram { width: 43px; height: 43px; border-radius: 12px; background: #173f34; color: #def0d2; }
-.language-toggle { order: 2; border-color: #c5d1c8; background: #fff; }
-nav { order: 1; gap: 4px; }
-nav a { color: #43534d; font-size: .92rem; }
-.hero { grid-template-columns: 1.08fr .92fr; gap: clamp(36px, 6vw, 84px); padding-block: clamp(70px, 9vw, 122px) clamp(76px, 9vw, 120px); }
-.hero h1 { font-size: clamp(3.5rem, 6.7vw, 6.6rem); line-height: .97; letter-spacing: -.065em; font-weight: 700; margin: 20px 0 25px; }
-.hero h1 span { color: #36654e; }
-.intro { font-size: clamp(1.05rem, 1.45vw, 1.2rem); line-height: 1.65; }
-.eyebrow { font-size: .75rem; letter-spacing: .095em; }
-.button { min-height: 50px; padding-inline: 21px; border-radius: 10px; background: #173f34; color: white; }
-.button:hover { background: #285d49; }
-.button.secondary { border-color: #b9c7bd; background: #fff; color: #173f34; }
-.button.secondary:hover { background: #edf4ec; }
-.stage { background-image: radial-gradient(at 100% 0%, #346a51, transparent 75%); border: 1px solid #315c47; box-shadow: 0 28px 55px -35px #173f30a0; }
-.chat { border-radius: 14px; }
-.messages { min-height: 172px; }
-.message.you { background: #dcefd2; }
-.section, .services { border-color: var(--line); }
-.section h2, .services h2 { letter-spacing: -.055em; }
-.service-list { gap: 16px; }
-.service-list li { background: #fff; border: 1px solid #e1e7e1; border-radius: 16px; padding: 28px; box-shadow: 0 10px 28px #243d2a08; }
-.service-list h3 { font-size: 1.2rem; }
-.case { background: #fff; border-color: #e0e6e0; margin-top: 22px; box-shadow: 0 14px 38px #1d38250c; }
-.case-art { background-color: #e7eee7; background-image: radial-gradient(ellipse at 75% 20%, #fff9, transparent 70%); }
-.case:nth-of-type(2) .case-art { background-color: #e7eef1; }
-.case:nth-of-type(3) .case-art { background-color: #f1eee5; }
-.case h3 { letter-spacing: -.045em; line-height: 1.08; }
-.tags li { border-color: #dbe3db; background: #f5f8f4; border-radius: 6px; color: #40564a; }
-.lead-lab { background: #173f34; box-shadow: 0 20px 40px -30px #173f30b0; }
-.lead-lab .button, .footer .button { background: #c7ebaa; color: #173225; }
-.lead-lab .button:hover, .footer .button:hover { background: #def3cd; }
-.footer { background: #173f34; border-radius: 22px 22px 0 0; }
-.footer .button.secondary { background: transparent; color: #fff; }
-.footer .button.secondary:hover { background: #e4efe2; color: #173225; }
-@media (max-width: 700px) {
-  .wrap { width: calc(100% - 36px); }
-  .hero { grid-template-columns: 1fr; padding-block: 54px 66px; }
-  .hero h1 { font-size: clamp(3.05rem, 11vw, 5rem); }
-  .service-list li { padding: 22px; }
-}
-@media (max-width: 600px) {
-  .header { gap: 8px; min-height: 0; }
-  .brand { flex: 1 0 calc(100% - 60px); }
-  .language-toggle { order: 0; }
-  nav { flex: 1 0 100%; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.02em;
+  margin-right: auto;
 }
 
-
-/* Dark violet visual direction */
-:root {
-  color-scheme: dark;
-  --paper: #0c0a12;
-  --ink: #f3f1f8;
-  --muted: #b5b0c2;
-  --line: #302a3d;
-  --forest: #171122;
-  --lime: #d2bcff;
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.74rem;
+  font-weight: 700;
 }
-body { background: radial-gradient(ellipse 800px 600px at 76% 300px, #38215c88, transparent 75%), #0c0a12; }
-.header { border-color: #342c41; }
-.brand { color: #f6f2ff; }
-.monogram { background: #c2a5ff; color: #1a1230; }
-nav a { color: #c4bece; }
-nav a:hover { background: #272033; }
-.language-toggle { color: #eee8f8; background: #18131f; border-color: #494052; }
-.hero { position: relative; isolation: isolate; }
-.hero::before { content: ""; position: absolute; z-index: -1; right: 4%; top: 17%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #a379fd50, #633ab11f 45%, transparent 70%); filter: blur(25px); pointer-events: none; }
-.hero h1 { color: #f7f4fc; }
-.hero h1 span { color: #c7a9ff; }
-.eyebrow { color: #b8abca; }
-.button { background: #d3bdff; color: #1c1230; border-color: transparent; }
-.button:hover { background: #e6d9ff; }
-.button.secondary { background: #18141f; color: #f1eafd; border-color: #554967; }
-.button.secondary:hover { background: #282033; }
-.stage { background: radial-gradient(ellipse at 80% 0%, #663d9f, transparent 65%), #221631; border-color: #72539a; box-shadow: 0 30px 70px -30px #10051e, 0 0 70px #8e58dd22; }
-.stage-label { color: #eee7f8; }
-.stage-label > span::before { background: #d6bcff; box-shadow: 0 0 0 4px #d6bcff29; }
-.chat { background: #f3eff8; color: #20172d; }
-.chat-head { border-color: #ddd2e7; }
-.chat-avatar { background: #e2d5f3; color: #42286a; }
-.message { background: #e6deed; }
-.message.you { background: #d8c7f0; }
-.chat-actions button { background: white; border-color: #a894b9; color: #392447; }
-.chat-actions button:hover { background: #eee7f7; }
-.stage-foot { color: #e0d2ef; }
-.services, .section { border-color: #342c41; }
-.service-list li { background: linear-gradient(145deg, #211a2b, #15121c); border-color: #3d324c; box-shadow: 0 15px 30px #0003; }
-.service-list p, .process p, .more-work p:not(.eyebrow), .faq p { color: #bdb3c9; }
-.lead-lab { background: radial-gradient(ellipse at top left, #4d2b77, transparent 65%), #171220; border: 1px solid #513a6b; box-shadow: 0 24px 55px #0005; }
-.lead-lab h3 { color: #f6efff; }
-.lead-lab p { color: #ded3eb; }
-.lead-lab .button, .footer .button { background: #d3bdff; color: #1c1230; }
-.lead-lab .button:hover, .footer .button:hover { background: #e6d9ff; }
-.lab-result { background: #f2ecfa; color: #261932; }
-.lab-result p { color: #554a5e; }
-.lab-result .eyebrow { color: #62506f; }
-.lab-flow span { background: #e0d2ef; color: #402852; }
-.lab-form select { color-scheme: light; background: #fff; color: #241730; border-color: #b7a8c4; }
-.case { background: #18141f; border-color: #3a3046; box-shadow: 0 18px 42px #0004; }
-.case-art, .case:nth-of-type(2) .case-art, .case:nth-of-type(3) .case-art { background: radial-gradient(ellipse at 75% 25%, #7352a080, transparent 65%), #292035; }
-.case-media > p { color: #e0d5ec; }
-.case-body > p:not(.eyebrow), .case details p, .about p:not(.eyebrow) { color: #beb4c9; }
-.case-note strong { color: #f0e9f8; }
-.tags li { background: #251d30; border-color: #493953; color: #dfd2eb; }
-.preview { background: #f0ebf5; color: #231b2e; border-color: #cbbdda; }
-.preview .eyebrow { color: #675574; }
-.preview-status { color: #39234d; background: #e0d1f0; }
-.preview > p:last-child, .route small { color: #5f536a; }
-.route-line { color: #5f536a; }
-.lab-note { color: inherit; }
-.more-work video, .case-media video { background: #21172d; }
-.footer { background: radial-gradient(ellipse at right top, #573580, transparent 65%), #1b1327; border: 1px solid #493659; border-bottom: 0; }
-.footer p { color: #d6cbdf; }
-.footer .button.secondary { color: #eee6f6; border-color: #ab98ba; background: transparent; }
-.footer .button.secondary:hover { color: #21132e; background: #e8d8fb; }
-:focus-visible { outline-color: #c6a3ff; }
 
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 
-/* Depth and motion */
-html, body { overflow-x: clip; }
-.stage { position: relative; isolation: isolate; }
-.stage::before, .stage::after {
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+nav a:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.language-toggle {
+  min-width: 40px;
+  min-height: 34px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.language-toggle:hover {
+  background: var(--surface);
+  border-color: #c8ccd4;
+}
+
+/* Typography & Links */
+.eyebrow {
+  font: 600 0.74rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.availability::before {
   content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 46%;
-  aspect-ratio: 1;
-  border: 1px solid #dfc6ff52;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  right: -8%;
-  top: -12%;
-  box-shadow: 0 0 0 22px #c7a6ff0c, 0 0 0 48px #d8c1ff0b, 0 0 45px #ad75ff22;
+  background: var(--green);
 }
-.stage::after {
-  width: 33%;
-  right: auto;
-  top: auto;
-  left: -7%;
-  bottom: -13%;
-  border-color: #d4baff42;
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #b8bec9;
+  transition: text-decoration-color 150ms ease;
 }
-.case-art { transform-style: preserve-3d; overflow: hidden; }
-.case-media video {
-  transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
-  box-shadow: 0 24px 35px -20px #090410bd;
-  transition: transform 450ms ease, box-shadow 450ms ease;
+.text-link:hover {
+  text-decoration-color: var(--ink);
 }
-.case:hover .case-media video, .case:focus-within .case-media video {
-  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-5px);
-  box-shadow: 0 32px 45px -20px #090410d0;
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
 }
-.lead-lab { perspective: 1100px; overflow: hidden; }
-.lead-lab .lab-result {
-  transform: rotateY(-4deg) rotateX(2deg);
-  box-shadow: 0 22px 38px -22px #06030ebd;
-  transition: transform 350ms ease;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
-.lead-lab:focus-within .lab-result, .lead-lab:hover .lab-result {
-  transform: rotateY(0deg) rotateX(0deg) translateY(-3px);
+.button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .stage::before { animation: orbit-lines 11s ease-in-out infinite alternate; }
-  .stage::after { animation: orbit-lines 13s ease-in-out infinite alternate-reverse; }
-  @keyframes orbit-lines {
-    from { transform: perspective(600px) rotateX(58deg) rotateY(-18deg) rotateZ(0deg) scale(.9); }
-    to { transform: perspective(600px) rotateX(28deg) rotateY(25deg) rotateZ(110deg) scale(1.08); }
+
+.button.secondary {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.button.secondary:hover {
+  background: var(--surface);
+  border-color: #c2c6d0;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 60px);
+  padding-block: clamp(44px, 6.5vw, 80px);
+}
+
+.hero h1 {
+  font-size: clamp(2.45rem, 4.5vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  font-weight: 750;
+  margin-block: 16px 18px;
+}
+
+.hero h1 span {
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.intro {
+  color: var(--muted);
+  max-width: 46ch;
+  font-size: 1.06rem;
+}
+
+.proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Interactive Chat Demo */
+.stage {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.stage-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stage-label a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chat {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.chat-head {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+
+.chat-avatar {
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.messages {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  font-size: 0.88rem;
+  align-content: start;
+  min-height: 150px;
+}
+
+.message {
+  max-width: 86%;
+  width: fit-content;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  line-height: 1.45;
+}
+
+.message.you {
+  justify-self: end;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.chat-actions {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-actions button {
+  padding: 7px 12px;
+  min-height: 36px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.chat-actions button:hover {
+  background: var(--surface);
+  border-color: #9ba1ad;
+}
+
+.stage-foot {
+  margin-top: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* Sections */
+.section, .services {
+  padding-block: clamp(44px, 6vw, 72px);
+  border-top: 1px solid var(--line);
+}
+
+.section-head, .services-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section h2, .services h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.services-intro, .section-head p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Services */
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-list li {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+}
+
+.service-list h3 {
+  font-size: 1.06rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.service-list p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* Lead Lab */
+.lead-lab {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3.5vw, 34px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+.lead-lab h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 8px 0 10px;
+}
+
+.lead-lab > div > p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.lab-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.lab-form label {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.lab-form select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.lab-form .button {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.lab-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.lab-result {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  min-height: 200px;
+}
+
+.lab-result p { color: var(--muted); font-size: 0.92rem; }
+.lab-result strong {
+  display: block;
+  margin: 6px 0;
+  font-size: 1.15rem;
+}
+
+.lab-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.lab-flow span {
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Case Studies Grid */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.case-art {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.case-media {
+  gap: 8px;
+  align-content: center;
+}
+
+.case-media video,
+.more-work video {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #0f1115;
+}
+
+.case-media > p {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.case-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.case h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-block: 6px 10px;
+}
+
+.case-note {
+  color: var(--muted);
+  font-size: 0.91rem;
+  margin-top: 6px;
+}
+
+.case-note strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.case-note.metric {
+  font-size: 0.82rem;
+  margin-top: 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--green);
+  color: var(--ink);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 6px;
+  padding: 0;
+  margin: 14px 0 8px;
+}
+
+.tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 4px;
+  font: 550 0.72rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+}
+
+.case-links {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.88rem;
+}
+
+/* Flight Preview Card */
+.preview {
+  width: min(100%, 340px);
+  border-radius: 6px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview .eyebrow { font-size: 0.68rem; }
+
+.preview-status {
+  color: var(--green);
+  background: var(--green-soft);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  padding: 2px 7px;
+}
+
+.preview .route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1.4rem;
+  letter-spacing: -0.025em;
+  margin-block: 12px;
+}
+
+.route small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.route-line {
+  color: var(--muted);
+  flex: 1;
+  text-align: center;
+}
+
+.preview > p:last-child {
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* More Work */
+.more-work {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.more-work h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  margin: 6px 0 10px;
+}
+
+.more-work p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 6px;
+}
+
+.more-work p strong {
+  color: var(--ink);
+}
+
+/* FAQ & Process & About */
+.faq, .process, .about {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.faq h2, .process h2 {
+  margin-top: 6px;
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.faq details[open] summary::after {
+  content: "−";
+}
+
+.faq details p {
+  color: var(--muted);
+  padding-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.process ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.process li {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.process li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.process h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.process p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.about p {
+  color: var(--muted);
+  max-width: 56ch;
+  font-size: 0.98rem;
+}
+
+.about .tags {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 4vw, 44px);
+  margin-bottom: 40px;
+}
+
+.footer h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.footer p {
+  color: var(--muted);
+  max-width: 46ch;
+  font-size: 0.94rem;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+#copy-status {
+  font-size: 0.84rem;
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero,
+  .lead-lab,
+  .more-work,
+  .faq,
+  .process,
+  .about,
+  .service-list,
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-head,
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .stage::before, .stage::after { animation: none; }
-  .case-media video, .lead-lab .lab-result { transform: none !important; }
-}
 
-
-/* Independent editorial direction */
-:root {
-  color-scheme: light;
-  --paper: #f1efe7;
-  --ink: #181a19;
-  --muted: #515752;
-  --line: #b8bcb3;
-  --forest: #1e2722;
-  --lime: #d7fc67;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-html, body { overflow-x: clip; }
-body { background: #f1efe7; color: #181a19; }
-.wrap { width: min(1380px, calc(100% - 104px)); }
-.header {
-  min-height: 86px; border-bottom: 1px solid #aab0a7;
-  padding: 16px 0; display: flex; gap: 18px;
-}
-.brand { color: #181a19; font-weight: 800; font-size: 1rem; }
-.monogram { background: #202b25; color: #dcf788; border-radius: 50%; }
-nav a { color: #313b35; font-size: .85rem; }
-nav a:hover { background: #dce2d6; }
-.language-toggle { color: #181a19; background: transparent; border-color: #8d978e; }
-.hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .47fr);
-  gap: clamp(32px, 5vw, 85px); align-items: end;
-  padding: clamp(70px, 9vw, 130px) 0 clamp(65px, 8vw, 110px);
-}
-.hero > div:first-child { min-width: 0; }
-.hero .eyebrow { color: #45544b; margin-bottom: 28px; }
-.hero h1 {
-  color: #171d19; font-size: clamp(4rem, 8.7vw, 8.7rem);
-  line-height: .83; letter-spacing: -.095em; margin: 0 0 35px; font-weight: 800;
-}
-.hero h1 span { color: #596a56; }
-.intro { color: #48544b; max-width: 38ch; font-size: 1.1rem; }
-.actions { gap: 12px; margin-top: 28px; }
-.button { border-radius: 2px; background: #202b25; color: white; padding: 14px 20px; }
-.button:hover { background: #36493a; }
-.button.secondary { background: transparent; color: #1c2920; border: 1px solid #748077; }
-.button.secondary:hover { background: #e1e6db; }
-.stage {
-  background: #c9e76d; border: 1px solid #526334; border-radius: 3px;
-  color: #1e2a1a; padding: clamp(18px, 2.6vw, 32px);
-  box-shadow: 12px 12px 0 #243329;
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-}
-.stage::before, .stage::after { display: none; }
-.stage .chat { transform: none; }
-.stage-label, .stage-foot { color: #23351d; }
-.stage-label > span::before { background: #334a2b; box-shadow: none; }
-.chat { background: #f9faf3; color: #1c2a20; border: 1px solid #6c7968; border-radius: 2px; box-shadow: none; }
-.chat-head { border-color: #cdd5c9; }
-.chat-avatar { background: #d8e7c7; color: #263c27; border-radius: 50%; }
-.message { background: #edf1e9; color: #26362a; }
-.message.you { background: #dcebc7; color: #26362a; }
-.chat-actions button { color: #1e3123; border-color: #778a77; }
-.services { border-top: 1px solid #89948b; display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 8%; padding-block: 74px; }
-.services h2 { margin: 0; max-width: 9ch; font-size: clamp(3rem, 5vw, 5.5rem); line-height: .91; color: #1d2820; }
-.services-intro { grid-column: 1; margin: 0; align-self: start; }
-.service-list { grid-column: 2; grid-row: 1 / span 2; display: block; }
-.service-list li { border: 0; border-top: 1px solid #a5b0a5; border-radius: 0; background: transparent; box-shadow: none; padding: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.service-list li:last-child { border-bottom: 1px solid #a5b0a5; }
-.service-list h3 { color: #1b2b20; font-size: 1.15rem; }
-.service-list p { color: #4a594e; }
-.section { border-color: #aab4aa; }
-.section-head { align-items: end; border-bottom: 1px solid #9da99e; padding-bottom: 26px; }
-.section h2 { color: #18251b; letter-spacing: -.075em; }
-#projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 22px; }
-#projects > .section-head, #projects > .lead-lab, #projects > .actions, #projects > .more-work { grid-column: 1 / -1; }
-#projects > .section-head { margin: 0 0 12px; }
-.case {
-  display: flex; flex-direction: column; margin: 0; background: transparent;
-  border: 0; border-radius: 0; box-shadow: none; overflow: visible;
-}
-.case-art, .case:nth-of-type(2) .case-art, .case:nth-of-type(3) .case-art {
-  min-height: 270px; background: #cdd6c7; border-radius: 3px; overflow: hidden;
-  padding: clamp(20px,4vw,48px);
-}
-.case-media video { transform: none; border-radius: 2px; box-shadow: 8px 8px 0 #334437; }
-.case:hover .case-media video, .case:focus-within .case-media video { transform: translateY(-4px); }
-.case-media > p { color: #2a3b2d; }
-.case-body { padding: 25px 0 10px; width: 100%; }
-.case h3 { color: #19291f; font-size: clamp(2rem,3.5vw,3.2rem); letter-spacing: -.065em; }
-.case-body > p:not(.eyebrow), .case details p, .about p:not(.eyebrow) { color: #4d5a50; }
-.case-note strong { color: #1b2a20; }
-.eyebrow { color: #546458; }
-.tags li { color: #34453a; background: transparent; border: 1px solid #aab8ab; border-radius: 0; }
-.lead-lab { background: #202b25; border: 0; border-radius: 2px; padding: clamp(28px, 5vw, 65px); box-shadow: none; }
-.lead-lab h3 { color: #f5f6ec; font-size: clamp(2.4rem, 4vw, 4rem); }
-.lead-lab p { color: #d4ded1; }
-.lead-lab .button { background: #d7fc67; color: #1c291b; border-radius: 2px; }
-.lead-lab .button:hover { background: #e5ff9b; }
-.lab-result { background: #f4f7eb; color: #263b29; border-radius: 2px; }
-.lab-result p { color: #4a5b4c; }
-.lab-flow span { background: #dfe9d6; color: #25432d; border-radius: 2px; }
-.more-work { border-top: 1px solid #aab4aa; }
-.more-work p:not(.eyebrow), .faq p, .process p { color: #4d5a50; }
-.process h2, .faq h2 { color: #19291f; }
-.process li, .faq details { border-color: #aab4aa; }
-.preview { background: #f7faf2; color: #19291f; border-color: #8fa38d; border-radius: 2px; transform: rotateY(-5deg); }
-.preview .eyebrow { color: #4b5a4b; }
-.preview-status { background: #deefd3; color: #233e29; }
-.preview > p:last-child, .route small, .route-line { color: #4c5a4b; }
-.footer { background: #202b25; border: 0; border-radius: 0; color: white; }
-.footer .button { background: #d7fc67; color: #202b25; }
-.footer .button:hover { background: #e5ff9b; }
-.footer p { color: #d4ded1; }
-:focus-visible { outline-color: #6e8b31; }
-@media (max-width: 800px) {
-  .wrap { width: calc(100% - 36px); }
-  .hero { grid-template-columns: 1fr; align-items: start; gap: 42px; padding: 60px 0 72px; }
-  .hero h1 { font-size: clamp(3.6rem, 12vw, 6rem); }
-  .stage { max-width: 550px; width: calc(100% - 12px); justify-self: start; }
-  .services { grid-template-columns: 1fr; gap: 20px; }
-  .services h2 { max-width: 14ch; }
-  .service-list { grid-column: 1; grid-row: auto; }
-}
 @media (max-width: 600px) {
-  .header { flex-wrap: wrap; }
-  .brand { flex: 1 0 calc(100% - 65px); }
-  nav { flex: 1 0 100%; }
-  #projects { grid-template-columns: 1fr; gap: 32px; }
-  #projects > .section-head, #projects > .lead-lab, #projects > .actions, #projects > .more-work { grid-column: 1; }
-  .service-list li { grid-template-columns: 1fr; gap: 3px; }
-  .case-art { min-height: 210px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .stage, .preview, .lead-lab .lab-result { transform: none !important; }
-}
+  .wrap {
+    width: calc(100% - 32px);
+  }
 
+  .header {
+    flex-wrap: wrap;
+    padding-block: 14px;
+    gap: 10px;
+  }
 
-.hero { display: block; padding: clamp(85px, 10vw, 150px) 0 95px; }
-.hero::before { display: none; }
-.hero h1 { max-width: 12ch; font-size: clamp(4.6rem, 9.5vw, 9.4rem); line-height: .84; letter-spacing: -.095em; }
-.hero .intro { max-width: 45ch; }
-.hero .actions { margin-top: 25px; }
-.demo-feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,8vw,120px); align-items: center; padding: 90px 0 100px; border-top: 1px solid #aab4aa; }
-.demo-feature-copy h2 { color: #19291f; font-size: clamp(3.2rem,5vw,5.5rem); line-height: .9; letter-spacing: -.07em; margin: 18px 0; max-width: 9ch; }
-.demo-feature-copy > p:not(.eyebrow) { color: #4d5a50; max-width: 38ch; }
-.demo-feature .stage { width: calc(100% - 12px); max-width: 560px; justify-self: end; }
-@media (max-width: 800px) {
-  .hero { padding: 74px 0 72px; }
-  .hero h1 { font-size: clamp(3.8rem, 12.3vw, 7rem); }
-  .demo-feature { grid-template-columns: 1fr; gap: 32px; padding: 64px 0 72px; }
-  .demo-feature .stage { justify-self: start; }
+  nav {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 </style>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="wrap header">
   <a class="brand" href="#home"><span class="monogram" aria-hidden="true">AN</span> Andrés Núñez</a>
-  <button type="button" id="language-toggle" class="language-toggle" aria-label="Cambiar idioma a español">ES</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main navigation">
+    <a href="#services">Services</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="language-toggle" class="language-toggle" aria-label="Cambiar idioma a español">ES</button>
 </header>
+
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-heading">
     <div>
-      <p class="eyebrow">Freelance developer · Colombia</p>
-      <h1 id="hero-heading">Automate the <span>work that matters.</span></h1>
-      <p class="intro">I build assistants and automations that capture leads, organize inquiries, and connect your tools.</p>
+      <span class="availability">Available for projects · Remote (EN / ES)</span>
+      <h1 id="hero-heading">Stop doing manually <span>what a bot can do in seconds.</span></h1>
+      <p class="intro">I build custom appointment bots, web scrapers, and API integrations that capture leads, book clients, and eliminate repetitive admin work.</p>
       <div class="actions">
-        <a class="button" href="mailto:anddresnv22@gmail.com">Discuss your project</a>
-        <a class="button secondary" href="#projects">See my work</a>
+        <a class="button" href="mailto:anddresnv22@gmail.com?subject=Automation%20Project%20Inquiry">Request a quote</a>
+        <a class="button secondary" href="#projects">See live demos</a>
+      </div>
+      <div class="proof-strip">
+        <span>Fast turnaround</span>
+        <span>·</span>
+        <span>Fixed-scope pricing</span>
+        <span>·</span>
+        <span>Built for your existing tools</span>
       </div>
     </div>
 
-  </section>
-
-  <section class="services" id="services" aria-labelledby="services-heading">
-    <h2 id="services-heading">What I can build for you</h2>
-    <p class="services-intro">Practical tools built around your workflow.</p>
-    <ul class="service-list">
-      <li><h3>Appointment assistants</h3><p>Help customers find a time and manage bookings through chat.</p></li>
-      <li><h3>Web scraping &amp; alerts</h3><p>Collect information from public pages and send updates to Telegram.</p></li>
-      <li><h3>Lead capture &amp; integrations</h3><p>Organize inquiries and connect your existing tools through APIs or webhooks.</p></li>
-    </ul>
-  </section>
-
-  <section class="demo-feature" aria-labelledby="demo-feature-heading">
-    <div class="demo-feature-copy">
-      <p class="eyebrow">INTERACTIVE DEMO</p>
-      <h2 id="demo-feature-heading">Try the appointment assistant.</h2>
-      <p>Explore how a booking conversation can work, step by step.</p>
-    </div>
     <div class="stage" id="demo" tabindex="-1">
-      <div class="stage-label"><span>Interactive demo</span><a href="#appointment-case">About this bot</a></div>
+      <div class="stage-label">
+        <span>Interactive booking bot</span>
+        <a href="#appointment-case">See full system</a>
+      </div>
       <div class="chat">
-        <div class="chat-head"><span aria-hidden="true" class="chat-avatar">BA</span> Appointment assistant</div>
+        <div class="chat-head">
+          <span aria-hidden="true" class="chat-avatar">BA</span>
+          <span>Appointment assistant</span>
+        </div>
         <div class="messages" id="messages" aria-live="polite" aria-atomic="true">
           <p class="message you">Hi, can I book a dental cleaning?</p>
-          <p class="message">Of course! Would you like to see the sample appointment times?</p>
+          <p class="message">Of course! Would you like to see the available appointment times?</p>
         </div>
         <div class="chat-actions" id="chat-actions">
           <button type="button" data-step="times">See available times</button>
         </div>
       </div>
-      <p class="stage-foot">Demo only. Appointment times are simulated.</p>
+      <p class="stage-foot">Interactive simulation. Responds instantly, 24/7.</p>
     </div>
   </section>
 
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <div class="services-head">
+      <h2 id="services-heading">Solutions that pay for themselves</h2>
+      <p class="services-intro">Focused on saving hours every week and never missing a lead.</p>
+    </div>
+    <ul class="service-list">
+      <li>
+        <h3>24/7 Appointment &amp; Lead Bots</h3>
+        <p>Qualify inquiries and book clients directly in chat—synced with your calendar so you never lose a sale after hours.</p>
+      </li>
+      <li>
+        <h3>Web Scraping &amp; Telegram Alerts</h3>
+        <p>Monitor listings, competitors, or price changes automatically and get instant filtered alerts straight to Telegram.</p>
+      </li>
+      <li>
+        <h3>PDF, Email &amp; API Integrations</h3>
+        <p>Move data from invoices, emails, and forms into Excel, Google Sheets, or your CRM without manual copy-pasting.</p>
+      </li>
+    </ul>
+  </section>
+
   <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="section-head"><h2 id="projects-heading">See how it works</h2><p>Recorded demonstrations use sample data.</p></div>
+    <div class="section-head">
+      <h2 id="projects-heading">Working systems, not just slides</h2>
+      <p>Test the interactive flows or watch real recordings below.</p>
+    </div>
+
     <article class="lead-lab" id="lead-demo" aria-labelledby="lead-heading">
       <div>
-        <p class="eyebrow" style="color:#c3d8c6">Interactive sample · Lead capture &amp; integrations</p>
-        <h3 id="lead-heading">Turn inquiries into organized leads.</h3>
-        <p>A sample request is categorized, prepared for your records, and routed to a notification workflow.</p>
+        <p class="eyebrow">Live workflow simulator</p>
+        <h3 id="lead-heading">See how your leads get routed automatically.</h3>
+        <p>Pick a business scenario and destination to see how an incoming request is classified and sent to your team in real time.</p>
         <form class="lab-form" id="lead-form">
-          <label for="lead-type">Choose a sample inquiry</label>
+          <label for="lead-type">Business scenario</label>
           <select id="lead-type">
             <option value="appointments">A clinic needs appointment bookings</option>
             <option value="leads">An agency needs lead follow-up</option>
             <option value="documents">A business needs invoice processing</option>
           </select>
-          <label for="workflow-target">Choose an example workflow</label>
-          <select id="workflow-target"><option value="n8n">n8n workflow</option><option value="make">Make workflow</option><option value="custom">Custom webhook</option></select>
-          <button class="button" type="submit">Run the sample</button>
+          <label for="workflow-target">Target integration</label>
+          <select id="workflow-target">
+            <option value="n8n">n8n workflow</option>
+            <option value="make">Make workflow</option>
+            <option value="custom">Custom webhook</option>
+          </select>
+          <button class="button" type="submit">Simulate workflow</button>
         </form>
-        <p class="lab-note">Browser simulation with sample data. No message is sent or stored.</p>
+        <p class="lab-note">Runs locally in your browser. Zero external calls.</p>
       </div>
       <div class="lab-result" aria-live="polite" id="lead-result">
-        <p class="eyebrow">Workflow preview</p>
-        <strong>Ready to try</strong>
-        <p>Select a sample inquiry to see how the workflow would process it.</p>
+        <p class="eyebrow">Workflow output</p>
+        <strong>Ready to test</strong>
+        <p>Choose a scenario and click "Simulate workflow" to preview the routing steps.</p>
       </div>
     </article>
-    <article class="case" id="appointment-case">
-      <div class="case-art case-media">
-        <video controls playsinline preload="metadata" aria-label="Recorded appointment assistant demo">
-          <source src="assets/gig3_whatsapp_calendar.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>Recorded booking and calendar demonstration.</p>
-      </div>
-      <div class="case-body">
-        <p class="eyebrow">Appointment assistant · Sample workflow</p>
-        <h3>Help customers book a time</h3>
-        <p class="case-note"><strong>Problem.</strong> Appointment questions and scheduling can take up a team's time.</p>
-        <p class="case-note"><strong>Built.</strong> An assistant that checks availability and guides a booking in chat.</p>
-        <p class="case-note"><strong>Try it.</strong> The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.</p>
-        <ul class="tags" aria-label="Appointment assistant technologies"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Gemini / Claude</li></ul>
-        <p class="case-note metric">Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.</p><a class="text-link" href="#demo">Try the interactive sample</a> · <a class="text-link" href="https://github.com/andresnv22/clinica-bot">View clinic bot code</a>
-      </div>
-    </article>
-    <article class="case">
-      <div class="case-art case-media">
-        <video controls playsinline preload="metadata" aria-label="Recorded web scraping and Telegram alerts demo">
-          <source src="assets/gig2_web_scraper_telegram.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>Recorded scraping and alert demonstration.</p>
-      </div>
-      <div class="case-body">
-        <p class="eyebrow">Web scraping &amp; alerts · Sample workflow</p>
-        <h3>Turn updates into alerts</h3>
-        <p class="case-note"><strong>Problem.</strong> Checking public listings for relevant information takes repeated work.</p>
-        <p class="case-note"><strong>Built.</strong> A scraper and alert flow that collects public data and sends updates to Telegram.</p>
-        <p class="case-note"><strong>Watch.</strong> The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.</p>
-        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Telegram</li></ul>
-        <p class="case-note metric">Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.</p><a class="text-link" href="https://github.com/andresnv22/web-scraper-demo">View scraper code</a>
-      </div>
-    </article>
-    <article class="case">
-      <div class="case-art case-media">
-        <video controls playsinline preload="metadata" aria-label="Recorded PDF to Excel automation demo">
-          <source src="assets/gig1_pdf_to_excel.mp4" type="video/mp4">
-          Your browser cannot play this video.
-        </video>
-        <p>Recorded PDF-to-spreadsheet demonstration.</p>
-      </div>
-      <div class="case-body">
-        <p class="eyebrow">Documents &amp; spreadsheets · Sample workflow</p>
-        <h3>Get document data into Excel</h3>
-        <p class="case-note"><strong>Problem.</strong> Copying invoice details into a spreadsheet is repetitive.</p>
-        <p class="case-note"><strong>Built.</strong> A workflow that extracts invoice information and organizes it in a spreadsheet.</p>
-        <p class="case-note"><strong>Watch.</strong> The recorded demonstration follows sample invoices through the workflow.</p>
-        <ul class="tags" aria-label="Technologies"><li>Python</li><li>PDF</li><li>Excel</li></ul>
-        <p class="case-note metric">Verification: 5 automated tests passed locally in 0.51 seconds.</p><a class="text-link" href="https://github.com/andresnv22/correos-excel-bot">View automation code</a>
-      </div>
-    </article>
-    <article class="case">
-      <div class="case-art" aria-label="Sample nonstop flight search">
-        <div class="preview"><div class="preview-heading"><p class="eyebrow">Sample route</p><span class="preview-status">Nonstop</span></div>
-          <strong class="route"><span>BOG<small>Bogotá</small></span><span class="route-line" aria-label="to">→</span><span>MCO<small>Orlando</small></span></strong>
-          <p>Compare dates and airlines · Get email alerts</p></div>
-      </div>
-      <div class="case-body">
-        <p class="eyebrow">Price monitoring · Personal project</p>
-        <h3>Price monitoring &amp; alerts</h3>
-        <p class="case-note"><strong>Problem.</strong> Comparing fares across dates and airlines requires regular checks.</p>
-        <p class="case-note"><strong>Built.</strong> A personal flight-price tracker compares published fares and sends email alerts when an option meets a configured budget. The same monitoring pattern can be adapted to business pricing.</p>
-        <p class="case-note"><strong>Preview.</strong> The route shown is an illustration. The final fare must be checked before booking.</p>
-        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Google Flights</li><li>Email</li></ul><a class="text-link" href="https://github.com/andresnv22/vuelos-orlando-bot">View tracker code</a>
-      </div>
-    </article>
-  <article class="section more-work" aria-labelledby="more-heading">
-    <div><p class="eyebrow">More sample work</p><h2 id="more-heading">AI FAQ widget</h2><p>A recorded example of an assistant answering common questions.</p><p><strong>Problem.</strong> Teams answer the same questions repeatedly.</p><p><strong>Built.</strong> A web widget demonstrates answers to common questions.</p><a class="text-link" href="https://github.com/andresnv22/faq-web-bot">View FAQ bot code</a></div>
-    <video controls playsinline preload="metadata" aria-label="Recorded AI FAQ widget demonstration">
-      <source src="assets/gig4_ai_faq_widget.mp4" type="video/mp4">
-      Your browser cannot play this video.
-    </video>
-  </article>
 
-    <div class="actions"><a class="button" href="mailto:anddresnv22@gmail.com">Tell me about your project</a></div>
+    <div class="cases-grid">
+      <article class="case" id="appointment-case">
+        <div class="case-art case-media">
+          <video controls playsinline preload="metadata" aria-label="Recorded appointment assistant demo">
+            <source src="assets/gig3_whatsapp_calendar.mp4" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <p>WhatsApp &amp; Calendar booking flow in action.</p>
+        </div>
+        <div class="case-body">
+          <p class="eyebrow">Appointment Bot · WhatsApp &amp; Calendar</p>
+          <h3>Book clients automatically in chat</h3>
+          <p class="case-note"><strong>Problem.</strong> Teams waste hours answering repetitive availability questions and scheduling manually.</p>
+          <p class="case-note"><strong>Result.</strong> An assistant that checks open slots, answers questions, and confirms bookings automatically.</p>
+          <ul class="tags" aria-label="Appointment assistant technologies">
+            <li>Python</li><li>FastAPI</li><li>SQLite</li><li>Gemini / Claude</li>
+          </ul>
+          <p class="case-note metric">Tested: 55 automated checks passing locally in 1.60s.</p>
+          <div class="case-links">
+            <a class="text-link" href="#demo">Try interactive bot</a> · <a class="text-link" href="https://github.com/andresnv22/clinica-bot">View source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-art case-media">
+          <video controls playsinline preload="metadata" aria-label="Recorded web scraping and Telegram alerts demo">
+            <source src="assets/gig2_web_scraper_telegram.mp4" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <p>Automated scraping + instant Telegram alert.</p>
+        </div>
+        <div class="case-body">
+          <p class="eyebrow">Web Scraping · Telegram Radar</p>
+          <h3>Never miss a listing or market update</h3>
+          <p class="case-note"><strong>Problem.</strong> Checking websites every day for new opportunities or changes eats up hours.</p>
+          <p class="case-note"><strong>Result.</strong> Automated scraper that filters public listings and pushes relevant matches straight to Telegram (used in my own Workana radar).</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>Playwright</li><li>Telegram</li>
+          </ul>
+          <p class="case-note metric">Tested: 10 automated scraping checks passing locally.</p>
+          <div class="case-links">
+            <a class="text-link" href="https://github.com/andresnv22/web-scraper-demo">View source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-art case-media">
+          <video controls playsinline preload="metadata" aria-label="Recorded PDF to Excel automation demo">
+            <source src="assets/gig1_pdf_to_excel.mp4" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <p>PDF invoice extraction to structured Excel.</p>
+        </div>
+        <div class="case-body">
+          <p class="eyebrow">Document Automation · PDF to Excel</p>
+          <h3>Turn PDFs &amp; invoices into clean spreadsheets</h3>
+          <p class="case-note"><strong>Problem.</strong> Copying totals, dates, and line items from PDFs into Excel is slow and error-prone.</p>
+          <p class="case-note"><strong>Result.</strong> An automated pipeline that reads incoming documents and writes structured rows ready for accounting.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>PDF</li><li>Excel</li>
+          </ul>
+          <p class="case-note metric">Tested: 5 automated extraction checks passing in 0.51s.</p>
+          <div class="case-links">
+            <a class="text-link" href="https://github.com/andresnv22/correos-excel-bot">View source code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" id="reviews-case">
+        <div class="case-art case-media">
+          <video controls playsinline preload="metadata" poster="assets/gig5_google_reviews_bot.jpg" aria-label="Recorded Google reviews and private alert bot demo">
+            <source src="assets/gig5_google_reviews_bot.mp4" type="video/mp4">
+            Your browser cannot play this video.
+          </video>
+          <p>Post-visit WhatsApp check-in &amp; Telegram alert routing.</p>
+        </div>
+        <div class="case-body">
+          <p class="eyebrow">Reputation Automation · Google Reviews &amp; Alerts</p>
+          <h3>Turn happy visits into Google reviews</h3>
+          <p class="case-note"><strong>Problem.</strong> Happy customers forget to leave a review, while unhappy ones post a 1★ rating before the owner hears about it.</p>
+          <p class="case-note"><strong>Result.</strong> A WhatsApp check-in bot that sends 4–5★ replies your direct Google Review link and routes 1–3★ feedback to a private Telegram alert.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>SQLite</li><li>WhatsApp</li><li>Telegram</li>
+          </ul>
+          <p class="case-note metric">Tested: 9 automated routing &amp; webhook checks passing in 0.59s.</p>
+          <div class="case-links">
+            <a class="text-link" href="https://github.com/andresnv22/resenas-bot">View source code</a> · <a class="text-link" href="#contact">Request this bot</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-art" aria-label="Sample nonstop flight search">
+          <div class="preview">
+            <div class="preview-heading">
+              <p class="eyebrow">Price alert example</p>
+              <span class="preview-status">Active monitor</span>
+            </div>
+            <strong class="route">
+              <span>BOG<small>Bogotá</small></span>
+              <span class="route-line" aria-label="to">→</span>
+              <span>MCO<small>Orlando</small></span>
+            </strong>
+            <p>Tracks fares daily · Instant email alert under target budget</p>
+          </div>
+        </div>
+        <div class="case-body">
+          <p class="eyebrow">Price Monitoring · Automated Alerts</p>
+          <h3>Track prices &amp; trigger instant alerts</h3>
+          <p class="case-note"><strong>Problem.</strong> Manually checking fluctuating fares or supplier prices wastes time and misses deals.</p>
+          <p class="case-note"><strong>Result.</strong> A tracker that monitors published prices and emails you the moment an option hits your target budget—adaptable to any e-commerce or travel need.</p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>Google Flights</li><li>Email</li>
+          </ul>
+          <div class="case-links">
+            <a class="text-link" href="https://github.com/andresnv22/vuelos-orlando-bot">View source code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="more-work" aria-labelledby="more-heading">
+      <div>
+        <p class="eyebrow">Customer Support</p>
+        <h3 id="more-heading">AI FAQ Website Widget</h3>
+        <p><strong>Problem.</strong> Answering the same customer questions all day slows down your team.</p>
+        <p><strong>Result.</strong> A lightweight chat widget trained on your business info that resolves common questions instantly.</p>
+        <div class="case-links">
+          <a class="text-link" href="https://github.com/andresnv22/faq-web-bot">View source code</a>
+        </div>
+      </div>
+      <video controls playsinline preload="metadata" aria-label="Recorded AI FAQ widget demonstration">
+        <source src="assets/gig4_ai_faq_widget.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    </article>
+
+    <div class="actions">
+      <a class="button" href="mailto:anddresnv22@gmail.com?subject=Automation%20Project%20Inquiry">Automate your workflow</a>
+    </div>
   </section>
 
   <section class="section faq" aria-labelledby="faq-heading">
-    <div><p class="eyebrow">Frequently asked questions</p><h2 id="faq-heading">Before we get started.</h2></div>
     <div>
-      <details><summary>What do you need to provide an estimate?</summary><p>A description of the task, the tools you use, the outcome you need, and any relevant timeline or budget. We can clarify the details together.</p></details>
-      <details><summary>Can you work with my existing tools?</summary><p>We can review the tools you use and whether they provide an API or another suitable integration. The approach depends on their capabilities and access.</p></details>
-      <details><summary>Can I start with a small project?</summary><p>Yes. We can discuss a focused first version and decide what makes sense to build next.</p></details>
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-heading">Common questions before we start.</h2>
+    </div>
+    <div>
+      <details>
+        <summary>What do you need to give me a quote?</summary>
+        <p>Just tell me what task you want to automate, which tools you currently use (e.g., WhatsApp, Excel, Google Sheets, CRM), and your ideal timeline. I'll reply with a clear scope and estimate.</p>
+      </details>
+      <details>
+        <summary>Can you integrate with my existing tools?</summary>
+        <p>Yes. If your tools have an API, webhook, or export format, we can connect them. If you're not sure, I'll check the integration options for you.</p>
+      </details>
+      <details>
+        <summary>Can we start with a small pilot?</summary>
+        <p>Absolutely. Most clients start with one focused automation—like a booking bot or a single scraper—see the time saved, and expand from there.</p>
+      </details>
     </div>
   </section>
 
   <section class="section process" aria-labelledby="process-heading">
-    <div><p class="eyebrow">Working together</p><h2 id="process-heading">From idea to working tool.</h2></div>
+    <div>
+      <p class="eyebrow">How it works</p>
+      <h2 id="process-heading">From manual headache to working tool.</h2>
+    </div>
     <ol>
-      <li><h3>Tell me about your workflow</h3><p>Share the task, the tools involved, and what you’d like to improve.</p></li>
-      <li><h3>Define a practical solution</h3><p>We’ll discuss the scope, the important details, and a useful first version.</p></li>
-      <li><h3>Build and refine</h3><p>I’ll develop the solution and use your feedback to make it fit the way you work.</p></li>
+      <li>
+        <h3>1. Share the bottleneck</h3>
+        <p>Tell me what repetitive task is eating up your time and which tools are involved.</p>
+      </li>
+      <li>
+        <h3>2. Clear plan &amp; fixed scope</h3>
+        <p>We agree on a practical first version, timeline, and price before any coding starts.</p>
+      </li>
+      <li>
+        <h3>3. Build, test &amp; launch</h3>
+        <p>I build and test the automation, walk you through it, and adjust it until it fits your workflow.</p>
+      </li>
     </ol>
   </section>
 
   <section class="section about" id="about" aria-labelledby="about-heading">
-    <div><h2 id="about-heading">I’m Andrés.</h2></div>
-    <div><p>I’m a Systems Engineering student in Colombia, available for remote work. I use Python and JavaScript to connect tools, automate repetitive tasks, and build chat-based assistants. I speak native Spanish and conversational English.</p>
-    <ul class="tags" aria-label="Tools"><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>APIs</li></ul></div>
+    <div>
+      <h2 id="about-heading">Built by Andrés.</h2>
+    </div>
+    <div>
+      <p>I’m a Systems Engineering student and automation developer based in Colombia, working remotely with clients in English and Spanish. I specialize in Python, JavaScript, and API integrations that turn messy manual workflows into reliable systems.</p>
+      <ul class="tags" aria-label="Tools">
+        <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>FastAPI</li><li>Playwright</li><li>APIs &amp; Webhooks</li>
+      </ul>
+    </div>
   </section>
 
   <footer class="footer" id="contact">
-    <div><h2>Let’s talk about your workflow.</h2><p>Tell me what task you want to automate, which tools you use, and what result you need.</p><p><a class="text-link" href="mailto:anddresnv22@gmail.com">anddresnv22@gmail.com</a></p></div>
+    <div>
+      <h2>Ready to save hours every week?</h2>
+      <p>Tell me what you want to automate. I’ll reply within 24 hours with a clear plan.</p>
+      <p><a class="text-link" href="mailto:anddresnv22@gmail.com">anddresnv22@gmail.com</a></p>
+    </div>
     <div class="footer-actions">
-      <a class="button" href="mailto:anddresnv22@gmail.com">Email me</a>
+      <a class="button" href="mailto:anddresnv22@gmail.com?subject=Automation%20Project%20Inquiry">Send an email</a>
       <button type="button" class="button secondary" id="copy-email">Copy email</button>
       <a class="text-link" href="https://linkedin.com/in/andres-nunez-1166a7423" rel="me">LinkedIn</a>
       <span id="copy-status" role="status"></span>
-      <a class="text-link" href="https://github.com/andresnv22" rel="me">GitHub profile</a>
+      <a class="text-link" href="https://github.com/andresnv22" rel="me">GitHub</a>
     </div>
   </footer>
 </main>
+
 <script>
-  const translations = {"GitHub profile": "Perfil de GitHub", "INTERACTIVE DEMO": "DEMO INTERACTIVA", "Try the appointment assistant.": "Prueba el asistente de citas.", "Explore how a booking conversation can work, step by step.": "Explora paso a paso cómo funciona una conversación de reservas.", "Skip to content": "Saltar al contenido", "Services": "Servicios", "Projects": "Proyectos", "Contact": "Contacto", "Freelance developer · Colombia": "Desarrollador freelance · Colombia", "Automate the": "Automatiza", "work that matters.": "lo que importa.", "I build assistants and automations that capture leads, organize inquiries, and connect your tools.": "Creo asistentes y automatizaciones que captan clientes, organizan consultas y conectan tus herramientas.", "Discuss your project": "Hablemos de tu proyecto", "See my work": "Ver proyectos", "Interactive demo": "Demo interactiva", "About this bot": "Sobre este bot", "Appointment assistant": "Asistente de citas", "Hi, can I book a dental cleaning?": "Hola, ¿puedo agendar una limpieza dental?", "Of course! Would you like to see the sample appointment times?": "¡Claro! ¿Quieres ver los horarios de ejemplo?", "See available times": "Ver horarios disponibles", "Demo only. Appointment times are simulated.": "Demo con horarios simulados.", "What I can build for you": "Lo que puedo crear para ti", "Practical tools built around your workflow.": "Herramientas prácticas para tu forma de trabajar.", "Appointment assistants": "Asistentes de citas", "Help customers find a time and manage bookings through chat.": "Ayuda a tus clientes a encontrar horarios y gestionar reservas por chat.", "Web scraping & alerts": "Extracción web y alertas", "Collect information from public pages and send updates to Telegram.": "Recopila información de páginas públicas y envía novedades a Telegram.", "Lead capture & integrations": "Captación de clientes e integraciones", "Organize inquiries and connect your existing tools through APIs or webhooks.": "Organiza consultas y conecta tus herramientas mediante API o webhooks.", "See how it works": "Mira cómo funciona", "Recorded demonstrations use sample data.": "Las demostraciones usan datos de ejemplo.", "Interactive sample · Lead capture & integrations": "Demo interactiva · Captación e integraciones", "Turn inquiries into organized leads.": "Convierte consultas en prospectos organizados.", "A sample request is categorized, prepared for your records, and routed to a notification workflow.": "Una solicitud de ejemplo se clasifica y se prepara para un flujo de notificación.", "Choose a sample inquiry": "Elige una consulta de ejemplo", "A clinic needs appointment bookings": "Una clínica necesita gestionar citas", "An agency needs lead follow-up": "Una agencia necesita seguimiento de prospectos", "A business needs invoice processing": "Una empresa necesita procesar facturas", "Choose an example workflow": "Elige un flujo de ejemplo", "n8n workflow": "Flujo de n8n", "Make workflow": "Flujo de Make", "Custom webhook": "Webhook personalizado", "Run the sample": "Probar el ejemplo", "Browser simulation with sample data. No message is sent or stored.": "Simulación en el navegador. No se envían ni guardan datos.", "Workflow preview": "Vista previa del flujo", "Ready to try": "Listo para probar", "Select a sample inquiry to see how the workflow would process it.": "Selecciona una consulta para ver cómo se procesaría.", "Recorded booking and calendar demonstration.": "Grabación de una reserva con calendario.", "Appointment assistant · Sample workflow": "Asistente de citas · Flujo de ejemplo", "Help customers book a time": "Ayuda a tus clientes a reservar", "Problem.": "Problema.", "Built.": "Solución.", "Try it.": "Pruébalo.", "Watch.": "Video.", "Preview.": "Vista previa.", "Appointment questions and scheduling can take up a team's time.": "Las consultas y la programación de citas requieren tiempo del equipo.", "An assistant that checks availability and guides a booking in chat.": "Un asistente que consulta disponibilidad y guía la reserva por chat.", "The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.": "El video muestra otra demo de reservas. La muestra interactiva usa respuestas simuladas.", "Try the interactive sample": "Probar la demo interactiva", "View clinic bot code": "Ver código del bot de citas", "Recorded scraping and alert demonstration.": "Grabación de extracción y alertas.", "Web scraping & alerts · Sample workflow": "Extracción web y alertas · Flujo de ejemplo", "Turn updates into alerts": "Convierte novedades en alertas", "Checking public listings for relevant information takes repeated work.": "Revisar listados públicos requiere trabajo constante.", "A scraper and alert flow that collects public data and sends updates to Telegram.": "Un extractor recopila datos públicos y envía avisos a Telegram.", "The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.": "El video muestra un flujo de ejemplo. Mi radar freelance, por separado, filtra ofertas de Workana y las envía a Telegram.", "View scraper code": "Ver código del extractor", "Recorded PDF-to-spreadsheet demonstration.": "Grabación de PDF a hojas de cálculo.", "Documents & spreadsheets · Sample workflow": "Documentos y hojas de cálculo · Flujo de ejemplo", "Get document data into Excel": "Pasa datos de documentos a Excel", "Copying invoice details into a spreadsheet is repetitive.": "Copiar datos de facturas a una hoja de cálculo es repetitivo.", "A workflow that extracts invoice information and organizes it in a spreadsheet.": "Un flujo que extrae información de facturas y la organiza en una hoja de cálculo.", "The recorded demonstration follows sample invoices through the workflow.": "La grabación muestra facturas de ejemplo durante el proceso.", "View automation code": "Ver código de la automatización", "Sample route": "Ruta de ejemplo", "Nonstop": "Directo", "Compare dates and airlines · Get email alerts": "Compara fechas y aerolíneas · Recibe alertas", "Price monitoring · Personal project": "Monitoreo de precios · Proyecto personal", "Price monitoring & alerts": "Monitoreo de precios y alertas", "Comparing fares across dates and airlines requires regular checks.": "Comparar tarifas entre fechas y aerolíneas requiere revisiones frecuentes.", "A personal flight-price tracker compares published fares and sends email alerts when an option meets a configured budget. The same monitoring pattern can be adapted to business pricing.": "Un monitor personal compara tarifas publicadas y avisa por correo cuando se ajustan al presupuesto. Este patrón puede adaptarse a precios comerciales.", "The route shown is an illustration. The final fare must be checked before booking.": "La ruta es ilustrativa. El precio final se debe verificar antes de reservar.", "View tracker code": "Ver código del monitor", "More sample work": "Más ejemplos", "AI FAQ widget": "Asistente de preguntas frecuentes", "A recorded example of an assistant answering common questions.": "Grabación de un asistente que responde preguntas comunes.", "Teams answer the same questions repeatedly.": "Los equipos responden las mismas preguntas repetidamente.", "A web widget demonstrates answers to common questions.": "Un asistente web demuestra cómo responder preguntas frecuentes.", "View FAQ bot code": "Ver código del asistente", "Tell me about your project": "Cuéntame sobre tu proyecto", "Frequently asked questions": "Preguntas frecuentes", "Before we get started.": "Antes de empezar.", "What do you need to provide an estimate?": "¿Qué necesitas para darme una cotización?", "A description of the task, the tools you use, the outcome you need, and any relevant timeline or budget. We can clarify the details together.": "Una descripción de la tarea, las herramientas, el resultado deseado y cualquier plazo o presupuesto. Podemos aclarar los detalles juntos.", "Can you work with my existing tools?": "¿Puedes trabajar con mis herramientas actuales?", "We can review the tools you use and whether they provide an API or another suitable integration. The approach depends on their capabilities and access.": "Podemos revisar si tus herramientas ofrecen una API u otra integración adecuada. Depende de sus capacidades y acceso.", "Can I start with a small project?": "¿Puedo comenzar con un proyecto pequeño?", "Yes. We can discuss a focused first version and decide what makes sense to build next.": "Sí. Podemos definir una primera versión concreta y decidir qué construir después.", "Working together": "Trabajemos juntos", "From idea to working tool.": "De la idea a una herramienta funcional.", "Tell me about your workflow": "Cuéntame cómo trabajas", "Share the task, the tools involved, and what you’d like to improve.": "Comparte la tarea, las herramientas y lo que quieres mejorar.", "Define a practical solution": "Definimos una solución práctica", "We’ll discuss the scope, the important details, and a useful first version.": "Conversaremos sobre el alcance, los detalles y una primera versión útil.", "Build and refine": "Desarrollo y ajustes", "I’ll develop the solution and use your feedback to make it fit the way you work.": "Desarrollaré la solución y usaré tus comentarios para adaptarla a tu trabajo.", "I’m Andrés.": "Soy Andrés.", "I’m a Systems Engineering student in Colombia, available for remote work. I use Python and JavaScript to connect tools, automate repetitive tasks, and build chat-based assistants. I speak native Spanish and conversational English.": "Soy estudiante de Ingeniería de Sistemas en Colombia y trabajo de forma remota. Uso Python y JavaScript para conectar herramientas, automatizar tareas repetitivas y crear asistentes por chat. Hablo español nativo e inglés conversacional.", "Let’s talk about your workflow.": "Hablemos de tu trabajo.", "Tell me what task you want to automate, which tools you use, and what result you need.": "Cuéntame qué tarea quieres automatizar, qué herramientas usas y qué resultado necesitas.", "Email me": "Envíame un correo", "Copy email": "Copiar correo", "Email copied.": "Correo copiado.", "Select and copy the email address above.": "Selecciona y copia el correo que aparece arriba.", "Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.": "Verificación: 55 pruebas automáticas pasaron localmente en 1,60 segundos, sin llamadas a servicios de IA.", "Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.": "Verificación: 10 pruebas automáticas pasaron localmente en 8,48 segundos con páginas simuladas.", "Verification: 5 automated tests passed locally in 0.51 seconds.": "Verificación: 5 pruebas automáticas pasaron localmente en 0,51 segundos.", "Yes, show me the available times.": "Sí, muéstrame los horarios disponibles.", "There are two sample times. Which works for you?": "Hay dos horarios de ejemplo. ¿Cuál prefieres?", "I’ll take 10:30 AM.": "Prefiero las 10:30 a. m.", "I’ll take 3:00 PM.": "Prefiero las 3:00 p. m.", "Your sample appointment is confirmed for 10:30 AM.": "Tu cita de ejemplo está confirmada para las 10:30 a. m.", "Your sample appointment is confirmed for 3:00 PM.": "Tu cita de ejemplo está confirmada para las 3:00 p. m.", "Start over": "Volver a empezar", "Sample lead · ": "Prospecto de ejemplo · ", "Appointment inquiry": "Consulta de citas", "A clinic wants help managing bookings.": "Una clínica necesita ayuda para gestionar reservas.", "Lead follow-up inquiry": "Consulta sobre seguimiento de clientes", "An agency wants to organize new inquiries.": "Una agencia quiere organizar nuevas consultas.", "Invoice processing inquiry": "Consulta sobre procesamiento de facturas", "A business wants to organize invoice data.": "Una empresa quiere organizar datos de facturas.", "Inquiry received": "Consulta recibida", "Categorized": "Clasificada", "n8n webhook": "Webhook de n8n", "Make webhook": "Webhook de Make", "Record + notification": "Registro y notificación", "Example only. No external service was contacted.": "Solo ejemplo. No se contactó ningún servicio externo.", "Appointments": "Citas", "Lead capture": "Captación", "Documents": "Documentos"};
+  const translations = {
+    "Skip to content": "Saltar al contenido",
+    "Post-visit WhatsApp check-in & Telegram alert routing.": "Seguimiento post-cita por WhatsApp y alertas por Telegram.",
+    "Reputation Automation · Google Reviews & Alerts": "Reputación Automática · Reseñas Google y Alertas",
+    "Turn happy visits into Google reviews": "Convierte visitas felices en reseñas de Google",
+    "Happy customers forget to leave a review, while unhappy ones post a 1★ rating before the owner hears about it.": "Los clientes satisfechos olvidan dejar reseña, y los inconformes dejan 1★ pública antes de que el dueño se entere.",
+    "A WhatsApp check-in bot that sends 4–5★ replies your direct Google Review link and routes 1–3★ feedback to a private Telegram alert.": "Un bot de WhatsApp que envía tu enlace de Google a respuestas de 4–5★ y avisa por privado en Telegram cuando son 1–3★.",
+    "Tested: 9 automated routing & webhook checks passing in 0.59s.": "Verificado: 9 pruebas automáticas de enrutamiento y webhooks en 0,59 s.",
+    "Request this bot": "Cotizar este bot",
+    "Services": "Servicios",
+    "Work": "Proyectos",
+    "Contact": "Contacto",
+    "Available for projects · Remote (EN / ES)": "Disponible para proyectos · Remoto (ES / EN)",
+    "Stop doing manually": "Deja de hacer a mano",
+    "what a bot can do in seconds.": "lo que un bot resuelve en segundos.",
+    "I build custom appointment bots, web scrapers, and API integrations that capture leads, book clients, and eliminate repetitive admin work.": "Creo bots de citas, extractores web e integraciones API a medida que captan clientes, agendan reservas y eliminan el trabajo manual.",
+    "Request a quote": "Pedir cotización",
+    "See live demos": "Ver demos en vivo",
+    "Fast turnaround": "Entrega rápida",
+    "Fixed-scope pricing": "Precio cerrado",
+    "Built for your existing tools": "Integrado a tus herramientas",
+    "Interactive booking bot": "Bot de reservas interactivo",
+    "See full system": "Ver sistema completo",
+    "Appointment assistant": "Asistente de citas",
+    "Hi, can I book a dental cleaning?": "Hola, ¿puedo agendar una limpieza dental?",
+    "Of course! Would you like to see the available appointment times?": "¡Claro! ¿Quieres ver los horarios disponibles?",
+    "See available times": "Ver horarios disponibles",
+    "10:30 AM": "10:30 a. m.",
+    "3:00 PM": "3:00 p. m.",
+    "Interactive simulation. Responds instantly, 24/7.": "Simulación interactiva. Responde al instante, 24/7.",
+    "Solutions that pay for themselves": "Soluciones que se pagan solas",
+    "Focused on saving hours every week and never missing a lead.": "Enfocadas en ahorrarte horas cada semana y no perder ningún cliente.",
+    "24/7 Appointment & Lead Bots": "Bots de citas y clientes 24/7",
+    "Qualify inquiries and book clients directly in chat—synced with your calendar so you never lose a sale after hours.": "Filtran consultas y agendan clientes directo por chat, sincronizados con tu calendario para no perder ventas fuera de horario.",
+    "Web Scraping & Telegram Alerts": "Extracción web y alertas en Telegram",
+    "Monitor listings, competitors, or price changes automatically and get instant filtered alerts straight to Telegram.": "Monitorea listados, competencia o precios automáticamente y recibe alertas filtradas al instante en Telegram.",
+    "PDF, Email & API Integrations": "Integraciones PDF, correo y API",
+    "Move data from invoices, emails, and forms into Excel, Google Sheets, or your CRM without manual copy-pasting.": "Pasa datos de facturas, correos y formularios a Excel, Google Sheets o tu CRM sin copiar y pegar a mano.",
+    "Working systems, not just slides": "Sistemas funcionando, no solo promesas",
+    "Test the interactive flows or watch real recordings below.": "Prueba los flujos interactivos o mira las grabaciones reales abajo.",
+    "Live workflow simulator": "Simulador de flujo en vivo",
+    "See how your leads get routed automatically.": "Mira cómo se enrutan tus prospectos automáticamente.",
+    "Pick a business scenario and destination to see how an incoming request is classified and sent to your team in real time.": "Elige un caso y un destino para ver cómo se clasifica y envía una solicitud a tu equipo en tiempo real.",
+    "Business scenario": "Caso de negocio",
+    "A clinic needs appointment bookings": "Una clínica necesita agendar citas",
+    "An agency needs lead follow-up": "Una agencia necesita seguimiento de leads",
+    "A business needs invoice processing": "Una empresa necesita procesar facturas",
+    "Target integration": "Integración destino",
+    "n8n workflow": "Flujo en n8n",
+    "Make workflow": "Flujo en Make",
+    "Custom webhook": "Webhook personalizado",
+    "Simulate workflow": "Simular flujo",
+    "Runs locally in your browser. Zero external calls.": "Corre localmente en tu navegador. Sin envíos externos.",
+    "Workflow output": "Resultado del flujo",
+    "Ready to test": "Listo para probar",
+    "Choose a scenario and click \"Simulate workflow\" to preview the routing steps.": "Elige un caso y haz clic en \"Simular flujo\" para ver los pasos.",
+    "WhatsApp & Calendar booking flow in action.": "Flujo de reservas en WhatsApp y calendario en acción.",
+    "Appointment Bot · WhatsApp & Calendar": "Bot de citas · WhatsApp y Calendario",
+    "Book clients automatically in chat": "Agenda clientes automáticamente por chat",
+    "Problem.": "Problema.",
+    "Result.": "Resultado.",
+    "Teams waste hours answering repetitive availability questions and scheduling manually.": "Los equipos pierden horas respondiendo disponibilidad y agendando citas a mano.",
+    "An assistant that checks open slots, answers questions, and confirms bookings automatically.": "Un asistente que consulta horarios libres, responde dudas y confirma la reserva automáticamente.",
+    "Tested: 55 automated checks passing locally in 1.60s.": "Verificado: 55 pruebas automáticas pasando en 1,60 s.",
+    "Try interactive bot": "Probar bot interactivo",
+    "View source code": "Ver código fuente",
+    "Automated scraping + instant Telegram alert.": "Extracción automática + alerta instantánea en Telegram.",
+    "Web Scraping · Telegram Radar": "Extracción web · Radar en Telegram",
+    "Never miss a listing or market update": "No vuelvas a perder una oportunidad",
+    "Checking websites every day for new opportunities or changes eats up hours.": "Revisar páginas todos los días buscando novedades o cambios consume horas.",
+    "Automated scraper that filters public listings and pushes relevant matches straight to Telegram (used in my own Workana radar).": "Extractor automático que filtra listados públicos y envía coincidencias directo a Telegram (usado en mi propio radar de Workana).",
+    "Tested: 10 automated scraping checks passing locally.": "Verificado: 10 pruebas automáticas de extracción pasando.",
+    "PDF invoice extraction to structured Excel.": "Extracción de facturas PDF a Excel estructurado.",
+    "Document Automation · PDF to Excel": "Automatización documental · PDF a Excel",
+    "Turn PDFs & invoices into clean spreadsheets": "Convierte PDFs y facturas en hojas de cálculo listas",
+    "Copying totals, dates, and line items from PDFs into Excel is slow and error-prone.": "Copiar totales, fechas y conceptos de PDFs a Excel es lento y propenso a errores.",
+    "An automated pipeline that reads incoming documents and writes structured rows ready for accounting.": "Un flujo automático que lee documentos entrantes y genera filas ordenadas listas para contabilidad.",
+    "Tested: 5 automated extraction checks passing in 0.51s.": "Verificado: 5 pruebas automáticas pasando en 0,51 s.",
+    "Price alert example": "Ejemplo de alerta de precios",
+    "Active monitor": "Monitor activo",
+    "Tracks fares daily · Instant email alert under target budget": "Revisa tarifas diario · Alerta por correo bajo presupuesto",
+    "Price Monitoring · Automated Alerts": "Monitoreo de precios · Alertas automáticas",
+    "Track prices & trigger instant alerts": "Monitorea precios y dispara alertas al instante",
+    "Manually checking fluctuating fares or supplier prices wastes time and misses deals.": "Revisar precios variables manualmente quita tiempo y hace perder oportunidades.",
+    "A tracker that monitors published prices and emails you the moment an option hits your target budget—adaptable to any e-commerce or travel need.": "Un monitor que revisa precios publicados y te avisa por correo apenas bajan a tu presupuesto, adaptable a e-commerce o viajes.",
+    "Customer Support": "Atención al cliente",
+    "AI FAQ Website Widget": "Widget de IA para preguntas frecuentes",
+    "Answering the same customer questions all day slows down your team.": "Responder las mismas dudas todo el día frena a tu equipo.",
+    "A lightweight chat widget trained on your business info that resolves common questions instantly.": "Un widget de chat ligero con la información de tu negocio que resuelve dudas frecuentes al instante.",
+    "Automate your workflow": "Automatiza tu flujo de trabajo",
+    "FAQ": "Preguntas frecuentes",
+    "Common questions before we start.": "Dudas comunes antes de empezar.",
+    "What do you need to give me a quote?": "¿Qué necesitas para darme una cotización?",
+    "Just tell me what task you want to automate, which tools you currently use (e.g., WhatsApp, Excel, Google Sheets, CRM), and your ideal timeline. I'll reply with a clear scope and estimate.": "Solo cuéntame qué tarea quieres automatizar, qué herramientas usas (WhatsApp, Excel, Google Sheets, CRM, etc.) y tu plazo ideal. Te respondo con un alcance claro y presupuesto.",
+    "Can you integrate with my existing tools?": "¿Puedes integrarlo con mis herramientas actuales?",
+    "Yes. If your tools have an API, webhook, or export format, we can connect them. If you're not sure, I'll check the integration options for you.": "Sí. Si tus herramientas tienen API, webhooks o exportación, las conectamos. Si no estás seguro, yo reviso las opciones por ti.",
+    "Can we start with a small pilot?": "¿Podemos empezar con algo pequeño?",
+    "Absolutely. Most clients start with one focused automation—like a booking bot or a single scraper—see the time saved, and expand from there.": "Claro. La mayoría empieza con una automatización puntual —como un bot de citas o un extractor— mide el tiempo ahorrado y luego escala.",
+    "How it works": "Cómo trabajamos",
+    "From manual headache to working tool.": "De tarea manual pesada a herramienta funcionando.",
+    "1. Share the bottleneck": "1. Cuéntame el cuello de botella",
+    "Tell me what repetitive task is eating up your time and which tools are involved.": "Dime qué tarea repetitiva te quita tiempo y qué herramientas intervienen.",
+    "2. Clear plan & fixed scope": "2. Plan claro y alcance cerrado",
+    "We agree on a practical first version, timeline, and price before any coding starts.": "Acordamos una primera versión práctica, tiempos y precio antes de empezar a programar.",
+    "3. Build, test & launch": "3. Desarrollo, pruebas y entrega",
+    "I build and test the automation, walk you through it, and adjust it until it fits your workflow.": "Construyo y pruebo la automatización, te la muestro funcionando y la ajusto a tu forma de trabajar.",
+    "Built by Andrés.": "Desarrollado por Andrés.",
+    "I’m a Systems Engineering student and automation developer based in Colombia, working remotely with clients in English and Spanish. I specialize in Python, JavaScript, and API integrations that turn messy manual workflows into reliable systems.": "Soy estudiante de Ingeniería de Sistemas y desarrollador de automatizaciones en Colombia, trabajando en remoto en español e inglés. Me especializo en Python, JavaScript e integraciones API que convierten procesos manuales en sistemas confiables.",
+    "Ready to save hours every week?": "¿Listo para ahorrar horas cada semana?",
+    "Tell me what you want to automate. I’ll reply within 24 hours with a clear plan.": "Cuéntame qué quieres automatizar. Te respondo en menos de 24 horas con un plan claro.",
+    "Send an email": "Enviar correo",
+    "Copy email": "Copiar correo",
+    "Email copied.": "Correo copiado.",
+    "Select and copy the email address above.": "Selecciona y copia el correo de arriba.",
+    "Yes, show me the available times.": "Sí, muéstrame los horarios disponibles.",
+    "There are two sample times. Which works for you?": "Hay dos horarios de ejemplo. ¿Cuál prefieres?",
+    "I’ll take 10:30 AM.": "Prefiero las 10:30 a. m.",
+    "I’ll take 3:00 PM.": "Prefiero las 3:00 p. m.",
+    "Your sample appointment is confirmed for 10:30 AM.": "Tu cita de ejemplo quedó confirmada para las 10:30 a. m.",
+    "Your sample appointment is confirmed for 3:00 PM.": "Tu cita de ejemplo quedó confirmada para las 3:00 p. m.",
+    "Start over": "Volver a empezar",
+    "Sample lead · ": "Prospecto de ejemplo · ",
+    "Appointment inquiry": "Consulta de citas",
+    "A clinic wants help managing bookings.": "Una clínica necesita gestionar sus reservas.",
+    "Lead follow-up inquiry": "Consulta de seguimiento",
+    "An agency wants to organize new inquiries.": "Una agencia quiere organizar nuevas consultas.",
+    "Invoice processing inquiry": "Consulta de facturas",
+    "A business wants to organize invoice data.": "Una empresa quiere automatizar sus facturas.",
+    "Inquiry received": "Consulta recibida",
+    "Categorized": "Clasificada",
+    "n8n webhook": "Webhook de n8n",
+    "Make webhook": "Webhook de Make",
+    "Record + notification": "Registro + notificación",
+    "Example only. No external service was contacted.": "Solo ejemplo. No se contactó ningún servicio externo.",
+    "Appointments": "Citas",
+    "Lead capture": "Captación",
+    "Documents": "Documentos"
+  };
+
   const originalText = new WeakMap();
   let currentLanguage = "en";
   const languageButton = document.querySelector("#language-toggle");
@@ -746,7 +1345,8 @@ nav a:hover { background: #dce2d6; }
         translated = "Prospecto de ejemplo · " + (translations[category] || category);
       }
       node.nodeValue = currentLanguage === "es" && translated
-        ? original.replace(trimmed, translated) : original;
+        ? original.replace(trimmed, translated)
+        : original;
     }
     document.documentElement.lang = currentLanguage;
     document.querySelector("nav").setAttribute("aria-label", currentLanguage === "es" ? "Navegación principal" : "Main navigation");
@@ -756,6 +1356,7 @@ nav a:hover { background: #dce2d6; }
         "Recorded appointment assistant demo": "Grabación del asistente de citas",
         "Recorded web scraping and Telegram alerts demo": "Grabación de extracción web y alertas de Telegram",
         "Recorded PDF to Excel automation demo": "Grabación de automatización de PDF a Excel",
+        "Recorded Google reviews and private alert bot demo": "Grabación del bot de reseñas de Google y alertas privadas",
         "Recorded AI FAQ widget demonstration": "Grabación del asistente de preguntas frecuentes"
       };
       video.setAttribute("aria-label", currentLanguage === "es" ? (labels[video.dataset.labelEn] || video.dataset.labelEn) : video.dataset.labelEn);
@@ -763,6 +1364,7 @@ nav a:hover { background: #dce2d6; }
     languageButton.textContent = currentLanguage === "en" ? "ES" : "EN";
     languageButton.setAttribute("aria-label", currentLanguage === "en" ? "Cambiar idioma a español" : "Switch language to English");
   }
+
   languageButton.addEventListener("click", () => {
     currentLanguage = currentLanguage === "en" ? "es" : "en";
     translatePage();
@@ -771,23 +1373,28 @@ nav a:hover { background: #dce2d6; }
   const leadForm = document.querySelector("#lead-form");
   const leadResult = document.querySelector("#lead-result");
   const samples = {
-    appointments: {title: "Appointment inquiry", description: "A clinic wants help managing bookings.", category: "Appointments"},
-    leads: {title: "Lead follow-up inquiry", description: "An agency wants to organize new inquiries.", category: "Lead capture"},
-    documents: {title: "Invoice processing inquiry", description: "A business wants to organize invoice data.", category: "Documents"}
+    appointments: { title: "Appointment inquiry", description: "A clinic wants help managing bookings.", category: "Appointments" },
+    leads: { title: "Lead follow-up inquiry", description: "An agency wants to organize new inquiries.", category: "Lead capture" },
+    documents: { title: "Invoice processing inquiry", description: "A business wants to organize invoice data.", category: "Documents" }
   };
-  const destinations = {n8n: "n8n webhook", make: "Make webhook", custom: "Custom webhook"};
+  const destinations = { n8n: "n8n webhook", make: "Make workflow", custom: "Custom webhook" };
+
   leadForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const sample = samples[document.querySelector("#lead-type").value];
     const destination = destinations[document.querySelector("#workflow-target").value];
     leadResult.replaceChildren();
+
     const label = document.createElement("p");
     label.className = "eyebrow";
     label.textContent = "Sample lead · " + sample.category;
+
     const title = document.createElement("strong");
     title.textContent = sample.title;
+
     const description = document.createElement("p");
     description.textContent = sample.description;
+
     const flow = document.createElement("div");
     flow.className = "lab-flow";
     for (const step of ["Inquiry received", "Categorized", destination, "Record + notification"]) {
@@ -795,9 +1402,11 @@ nav a:hover { background: #dce2d6; }
       item.textContent = step;
       flow.append(item);
     }
+
     const note = document.createElement("p");
     note.className = "lab-note";
     note.textContent = "Example only. No external service was contacted.";
+
     leadResult.append(label, title, description, flow, note);
     translatePage();
   });
@@ -816,7 +1425,7 @@ nav a:hover { background: #dce2d6; }
   const scenarios = {
     start: {
       request: "Hi, can I book a dental cleaning?",
-      reply: "Of course! Would you like to see the sample appointment times?",
+      reply: "Of course! Would you like to see the available appointment times?",
       options: [["times", "See available times"]]
     },
     times: {
@@ -835,27 +1444,9 @@ nav a:hover { background: #dce2d6; }
       options: [["start", "Start over"]]
     }
   };
+
   const messages = document.querySelector("#messages");
   const chatActions = document.querySelector("#chat-actions");
-  const stage = document.querySelector(".stage");
-  const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-
-  stage.addEventListener("pointermove", (event) => {
-    if (!motion.matches || !finePointer.matches) return;
-    const bounds = stage.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    stage.style.setProperty("--tilt-x", `${(-y * 6).toFixed(2)}deg`);
-    stage.style.setProperty("--tilt-y", `${(x * 7).toFixed(2)}deg`);
-  });
-
-  function resetTilt() {
-    stage.style.removeProperty("--tilt-x");
-    stage.style.removeProperty("--tilt-y");
-  }
-  stage.addEventListener("pointerleave", resetTilt);
-  motion.addEventListener("change", resetTilt);
 
   function createMessage(text, className) {
     const message = document.createElement("p");
@@ -867,7 +1458,6 @@ nav a:hover { background: #dce2d6; }
   chatActions.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-step]");
     if (!button) return;
-
     const scenario = scenarios[button.dataset.step];
     messages.replaceChildren(
       createMessage(scenario.request, "message you"),
