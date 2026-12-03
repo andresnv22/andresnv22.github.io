@@ -381,6 +381,155 @@ html, body { overflow-x: clip; }
   .case-media video, .lead-lab .lab-result { transform: none !important; }
 }
 
+
+/* Independent editorial direction */
+:root {
+  color-scheme: light;
+  --paper: #f1efe7;
+  --ink: #181a19;
+  --muted: #515752;
+  --line: #b8bcb3;
+  --forest: #1e2722;
+  --lime: #d7fc67;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+html, body { overflow-x: clip; }
+body { background: #f1efe7; color: #181a19; }
+.wrap { width: min(1380px, calc(100% - 104px)); }
+.header {
+  min-height: 86px; border-bottom: 1px solid #aab0a7;
+  padding: 16px 0; display: flex; gap: 18px;
+}
+.brand { color: #181a19; font-weight: 800; font-size: 1rem; }
+.monogram { background: #202b25; color: #dcf788; border-radius: 50%; }
+nav a { color: #313b35; font-size: .85rem; }
+nav a:hover { background: #dce2d6; }
+.language-toggle { color: #181a19; background: transparent; border-color: #8d978e; }
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .47fr);
+  gap: clamp(32px, 5vw, 85px); align-items: end;
+  padding: clamp(70px, 9vw, 130px) 0 clamp(65px, 8vw, 110px);
+}
+.hero > div:first-child { min-width: 0; }
+.hero .eyebrow { color: #45544b; margin-bottom: 28px; }
+.hero h1 {
+  color: #171d19; font-size: clamp(4rem, 8.7vw, 8.7rem);
+  line-height: .83; letter-spacing: -.095em; margin: 0 0 35px; font-weight: 800;
+}
+.hero h1 span { color: #596a56; }
+.intro { color: #48544b; max-width: 38ch; font-size: 1.1rem; }
+.actions { gap: 12px; margin-top: 28px; }
+.button { border-radius: 2px; background: #202b25; color: white; padding: 14px 20px; }
+.button:hover { background: #36493a; }
+.button.secondary { background: transparent; color: #1c2920; border: 1px solid #748077; }
+.button.secondary:hover { background: #e1e6db; }
+.stage {
+  background: #c9e76d; border: 1px solid #526334; border-radius: 3px;
+  color: #1e2a1a; padding: clamp(18px, 2.6vw, 32px);
+  box-shadow: 12px 12px 0 #243329; transform: none;
+}
+.stage::before, .stage::after { display: none; }
+.stage .chat { transform: none; }
+.stage-label, .stage-foot { color: #23351d; }
+.stage-label > span::before { background: #334a2b; box-shadow: none; }
+.chat { background: #f9faf3; color: #1c2a20; border: 1px solid #6c7968; border-radius: 2px; box-shadow: none; }
+.chat-head { border-color: #cdd5c9; }
+.chat-avatar { background: #d8e7c7; color: #263c27; border-radius: 50%; }
+.message { background: #edf1e9; color: #26362a; }
+.message.you { background: #dcebc7; color: #26362a; }
+.chat-actions button { color: #1e3123; border-color: #778a77; }
+.services { border-top: 1px solid #89948b; display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 8%; padding-block: 74px; }
+.services h2 { margin: 0; max-width: 9ch; font-size: clamp(3rem, 5vw, 5.5rem); line-height: .91; color: #1d2820; }
+.services-intro { grid-column: 1; margin: 0; align-self: start; }
+.service-list { grid-column: 2; grid-row: 1 / span 2; display: block; }
+.service-list li { border: 0; border-top: 1px solid #a5b0a5; border-radius: 0; background: transparent; box-shadow: none; padding: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.service-list li:last-child { border-bottom: 1px solid #a5b0a5; }
+.service-list h3 { color: #1b2b20; font-size: 1.15rem; }
+.service-list p { color: #4a594e; }
+.section { border-color: #aab4aa; }
+.section-head { align-items: end; border-bottom: 1px solid #9da99e; padding-bottom: 26px; }
+.section h2 { color: #18251b; letter-spacing: -.075em; }
+#projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 22px; }
+#projects > .section-head, #projects > .lead-lab, #projects > .actions, #projects > .more-work { grid-column: 1 / -1; }
+#projects > .section-head { margin: 0 0 12px; }
+.case {
+  display: flex; flex-direction: column; margin: 0; background: transparent;
+  border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+}
+.case-art, .case:nth-of-type(2) .case-art, .case:nth-of-type(3) .case-art {
+  min-height: 270px; background: #cdd6c7; border-radius: 3px; overflow: hidden;
+  padding: clamp(20px,4vw,48px);
+}
+.case-media video { transform: none; border-radius: 2px; box-shadow: 8px 8px 0 #334437; }
+.case:hover .case-media video, .case:focus-within .case-media video { transform: translateY(-4px); }
+.case-media > p { color: #2a3b2d; }
+.case-body { padding: 25px 0 10px; width: 100%; }
+.case h3 { color: #19291f; font-size: clamp(2rem,3.5vw,3.2rem); letter-spacing: -.065em; }
+.case-body > p:not(.eyebrow), .case details p, .about p:not(.eyebrow) { color: #4d5a50; }
+.case-note strong { color: #1b2a20; }
+.eyebrow { color: #546458; }
+.tags li { color: #34453a; background: transparent; border: 1px solid #aab8ab; border-radius: 0; }
+.lead-lab { background: #202b25; border: 0; border-radius: 2px; padding: clamp(28px, 5vw, 65px); box-shadow: none; }
+.lead-lab h3 { color: #f5f6ec; font-size: clamp(2.4rem, 4vw, 4rem); }
+.lead-lab p { color: #d4ded1; }
+.lead-lab .button { background: #d7fc67; color: #1c291b; border-radius: 2px; }
+.lead-lab .button:hover { background: #e5ff9b; }
+.lab-result { background: #f4f7eb; color: #263b29; border-radius: 2px; }
+.lab-result p { color: #4a5b4c; }
+.lab-flow span { background: #dfe9d6; color: #25432d; border-radius: 2px; }
+.more-work { border-top: 1px solid #aab4aa; }
+.more-work p:not(.eyebrow), .faq p, .process p { color: #4d5a50; }
+.process h2, .faq h2 { color: #19291f; }
+.process li, .faq details { border-color: #aab4aa; }
+.preview { background: #f7faf2; color: #19291f; border-color: #8fa38d; border-radius: 2px; transform: rotateY(-5deg); }
+.preview .eyebrow { color: #4b5a4b; }
+.preview-status { background: #deefd3; color: #233e29; }
+.preview > p:last-child, .route small, .route-line { color: #4c5a4b; }
+.footer { background: #202b25; border: 0; border-radius: 0; color: white; }
+.footer .button { background: #d7fc67; color: #202b25; }
+.footer .button:hover { background: #e5ff9b; }
+.footer p { color: #d4ded1; }
+:focus-visible { outline-color: #6e8b31; }
+@media (max-width: 800px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero { grid-template-columns: 1fr; align-items: start; gap: 42px; padding: 60px 0 72px; }
+  .hero h1 { font-size: clamp(3.6rem, 12vw, 6rem); }
+  .stage { max-width: 550px; width: calc(100% - 12px); justify-self: start; }
+  .services { grid-template-columns: 1fr; gap: 20px; }
+  .services h2 { max-width: 14ch; }
+  .service-list { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .header { flex-wrap: wrap; }
+  .brand { flex: 1 0 calc(100% - 65px); }
+  nav { flex: 1 0 100%; }
+  #projects { grid-template-columns: 1fr; gap: 32px; }
+  #projects > .section-head, #projects > .lead-lab, #projects > .actions, #projects > .more-work { grid-column: 1; }
+  .service-list li { grid-template-columns: 1fr; gap: 3px; }
+  .case-art { min-height: 210px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .preview, .lead-lab .lab-result { transform: none !important; }
+}
+
+
+.hero { display: block; padding: clamp(85px, 10vw, 150px) 0 95px; }
+.hero::before { display: none; }
+.hero h1 { max-width: 12ch; font-size: clamp(4.6rem, 9.5vw, 9.4rem); line-height: .84; letter-spacing: -.095em; }
+.hero .intro { max-width: 45ch; }
+.hero .actions { margin-top: 25px; }
+.demo-feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,8vw,120px); align-items: center; padding: 90px 0 100px; border-top: 1px solid #aab4aa; }
+.demo-feature-copy h2 { color: #19291f; font-size: clamp(3.2rem,5vw,5.5rem); line-height: .9; letter-spacing: -.07em; margin: 18px 0; max-width: 9ch; }
+.demo-feature-copy > p:not(.eyebrow) { color: #4d5a50; max-width: 38ch; }
+.demo-feature .stage { width: calc(100% - 12px); max-width: 560px; justify-self: end; }
+@media (max-width: 800px) {
+  .hero { padding: 74px 0 72px; }
+  .hero h1 { font-size: clamp(3.8rem, 12.3vw, 7rem); }
+  .demo-feature { grid-template-columns: 1fr; gap: 32px; padding: 64px 0 72px; }
+  .demo-feature .stage { justify-self: start; }
+}
+
 </style>
 </head>
 <body id="home">
@@ -400,6 +549,25 @@ html, body { overflow-x: clip; }
         <a class="button secondary" href="#projects">See my work</a>
       </div>
     </div>
+
+  </section>
+
+  <section class="services" id="services" aria-labelledby="services-heading">
+    <h2 id="services-heading">What I can build for you</h2>
+    <p class="services-intro">Practical tools built around your workflow.</p>
+    <ul class="service-list">
+      <li><h3>Appointment assistants</h3><p>Help customers find a time and manage bookings through chat.</p></li>
+      <li><h3>Web scraping &amp; alerts</h3><p>Collect information from public pages and send updates to Telegram.</p></li>
+      <li><h3>Lead capture &amp; integrations</h3><p>Organize inquiries and connect your existing tools through APIs or webhooks.</p></li>
+    </ul>
+  </section>
+
+  <section class="demo-feature" aria-labelledby="demo-feature-heading">
+    <div class="demo-feature-copy">
+      <p class="eyebrow">INTERACTIVE DEMO</p>
+      <h2 id="demo-feature-heading">Try the appointment assistant.</h2>
+      <p>Explore how a booking conversation can work, step by step.</p>
+    </div>
     <div class="stage" id="demo" tabindex="-1">
       <div class="stage-label"><span>Interactive demo</span><a href="#appointment-case">About this bot</a></div>
       <div class="chat">
@@ -414,16 +582,6 @@ html, body { overflow-x: clip; }
       </div>
       <p class="stage-foot">Demo only. Appointment times are simulated.</p>
     </div>
-  </section>
-
-  <section class="services" id="services" aria-labelledby="services-heading">
-    <h2 id="services-heading">What I can build for you</h2>
-    <p class="services-intro">Practical tools built around your workflow.</p>
-    <ul class="service-list">
-      <li><h3>Appointment assistants</h3><p>Help customers find a time and manage bookings through chat.</p></li>
-      <li><h3>Web scraping &amp; alerts</h3><p>Collect information from public pages and send updates to Telegram.</p></li>
-      <li><h3>Lead capture &amp; integrations</h3><p>Organize inquiries and connect your existing tools through APIs or webhooks.</p></li>
-    </ul>
   </section>
 
   <section class="section" id="projects" aria-labelledby="projects-heading">
@@ -568,7 +726,7 @@ html, body { overflow-x: clip; }
   </footer>
 </main>
 <script>
-  const translations = {"GitHub profile": "Perfil de GitHub", "Skip to content": "Saltar al contenido", "Services": "Servicios", "Projects": "Proyectos", "Contact": "Contacto", "Freelance developer · Colombia": "Desarrollador freelance · Colombia", "Automate the": "Automatiza", "work that matters.": "lo que importa.", "I build assistants and automations that capture leads, organize inquiries, and connect your tools.": "Creo asistentes y automatizaciones que captan clientes, organizan consultas y conectan tus herramientas.", "Discuss your project": "Hablemos de tu proyecto", "See my work": "Ver proyectos", "Interactive demo": "Demo interactiva", "About this bot": "Sobre este bot", "Appointment assistant": "Asistente de citas", "Hi, can I book a dental cleaning?": "Hola, ¿puedo agendar una limpieza dental?", "Of course! Would you like to see the sample appointment times?": "¡Claro! ¿Quieres ver los horarios de ejemplo?", "See available times": "Ver horarios disponibles", "Demo only. Appointment times are simulated.": "Demo con horarios simulados.", "What I can build for you": "Lo que puedo crear para ti", "Practical tools built around your workflow.": "Herramientas prácticas para tu forma de trabajar.", "Appointment assistants": "Asistentes de citas", "Help customers find a time and manage bookings through chat.": "Ayuda a tus clientes a encontrar horarios y gestionar reservas por chat.", "Web scraping & alerts": "Extracción web y alertas", "Collect information from public pages and send updates to Telegram.": "Recopila información de páginas públicas y envía novedades a Telegram.", "Lead capture & integrations": "Captación de clientes e integraciones", "Organize inquiries and connect your existing tools through APIs or webhooks.": "Organiza consultas y conecta tus herramientas mediante API o webhooks.", "See how it works": "Mira cómo funciona", "Recorded demonstrations use sample data.": "Las demostraciones usan datos de ejemplo.", "Interactive sample · Lead capture & integrations": "Demo interactiva · Captación e integraciones", "Turn inquiries into organized leads.": "Convierte consultas en prospectos organizados.", "A sample request is categorized, prepared for your records, and routed to a notification workflow.": "Una solicitud de ejemplo se clasifica y se prepara para un flujo de notificación.", "Choose a sample inquiry": "Elige una consulta de ejemplo", "A clinic needs appointment bookings": "Una clínica necesita gestionar citas", "An agency needs lead follow-up": "Una agencia necesita seguimiento de prospectos", "A business needs invoice processing": "Una empresa necesita procesar facturas", "Choose an example workflow": "Elige un flujo de ejemplo", "n8n workflow": "Flujo de n8n", "Make workflow": "Flujo de Make", "Custom webhook": "Webhook personalizado", "Run the sample": "Probar el ejemplo", "Browser simulation with sample data. No message is sent or stored.": "Simulación en el navegador. No se envían ni guardan datos.", "Workflow preview": "Vista previa del flujo", "Ready to try": "Listo para probar", "Select a sample inquiry to see how the workflow would process it.": "Selecciona una consulta para ver cómo se procesaría.", "Recorded booking and calendar demonstration.": "Grabación de una reserva con calendario.", "Appointment assistant · Sample workflow": "Asistente de citas · Flujo de ejemplo", "Help customers book a time": "Ayuda a tus clientes a reservar", "Problem.": "Problema.", "Built.": "Solución.", "Try it.": "Pruébalo.", "Watch.": "Video.", "Preview.": "Vista previa.", "Appointment questions and scheduling can take up a team's time.": "Las consultas y la programación de citas requieren tiempo del equipo.", "An assistant that checks availability and guides a booking in chat.": "Un asistente que consulta disponibilidad y guía la reserva por chat.", "The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.": "El video muestra otra demo de reservas. La muestra interactiva usa respuestas simuladas.", "Try the interactive sample": "Probar la demo interactiva", "View clinic bot code": "Ver código del bot de citas", "Recorded scraping and alert demonstration.": "Grabación de extracción y alertas.", "Web scraping & alerts · Sample workflow": "Extracción web y alertas · Flujo de ejemplo", "Turn updates into alerts": "Convierte novedades en alertas", "Checking public listings for relevant information takes repeated work.": "Revisar listados públicos requiere trabajo constante.", "A scraper and alert flow that collects public data and sends updates to Telegram.": "Un extractor recopila datos públicos y envía avisos a Telegram.", "The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.": "El video muestra un flujo de ejemplo. Mi radar freelance, por separado, filtra ofertas de Workana y las envía a Telegram.", "View scraper code": "Ver código del extractor", "Recorded PDF-to-spreadsheet demonstration.": "Grabación de PDF a hojas de cálculo.", "Documents & spreadsheets · Sample workflow": "Documentos y hojas de cálculo · Flujo de ejemplo", "Get document data into Excel": "Pasa datos de documentos a Excel", "Copying invoice details into a spreadsheet is repetitive.": "Copiar datos de facturas a una hoja de cálculo es repetitivo.", "A workflow that extracts invoice information and organizes it in a spreadsheet.": "Un flujo que extrae información de facturas y la organiza en una hoja de cálculo.", "The recorded demonstration follows sample invoices through the workflow.": "La grabación muestra facturas de ejemplo durante el proceso.", "View automation code": "Ver código de la automatización", "Sample route": "Ruta de ejemplo", "Nonstop": "Directo", "Compare dates and airlines · Get email alerts": "Compara fechas y aerolíneas · Recibe alertas", "Price monitoring · Personal project": "Monitoreo de precios · Proyecto personal", "Price monitoring & alerts": "Monitoreo de precios y alertas", "Comparing fares across dates and airlines requires regular checks.": "Comparar tarifas entre fechas y aerolíneas requiere revisiones frecuentes.", "A personal flight-price tracker compares published fares and sends email alerts when an option meets a configured budget. The same monitoring pattern can be adapted to business pricing.": "Un monitor personal compara tarifas publicadas y avisa por correo cuando se ajustan al presupuesto. Este patrón puede adaptarse a precios comerciales.", "The route shown is an illustration. The final fare must be checked before booking.": "La ruta es ilustrativa. El precio final se debe verificar antes de reservar.", "View tracker code": "Ver código del monitor", "More sample work": "Más ejemplos", "AI FAQ widget": "Asistente de preguntas frecuentes", "A recorded example of an assistant answering common questions.": "Grabación de un asistente que responde preguntas comunes.", "Teams answer the same questions repeatedly.": "Los equipos responden las mismas preguntas repetidamente.", "A web widget demonstrates answers to common questions.": "Un asistente web demuestra cómo responder preguntas frecuentes.", "View FAQ bot code": "Ver código del asistente", "Tell me about your project": "Cuéntame sobre tu proyecto", "Frequently asked questions": "Preguntas frecuentes", "Before we get started.": "Antes de empezar.", "What do you need to provide an estimate?": "¿Qué necesitas para darme una cotización?", "A description of the task, the tools you use, the outcome you need, and any relevant timeline or budget. We can clarify the details together.": "Una descripción de la tarea, las herramientas, el resultado deseado y cualquier plazo o presupuesto. Podemos aclarar los detalles juntos.", "Can you work with my existing tools?": "¿Puedes trabajar con mis herramientas actuales?", "We can review the tools you use and whether they provide an API or another suitable integration. The approach depends on their capabilities and access.": "Podemos revisar si tus herramientas ofrecen una API u otra integración adecuada. Depende de sus capacidades y acceso.", "Can I start with a small project?": "¿Puedo comenzar con un proyecto pequeño?", "Yes. We can discuss a focused first version and decide what makes sense to build next.": "Sí. Podemos definir una primera versión concreta y decidir qué construir después.", "Working together": "Trabajemos juntos", "From idea to working tool.": "De la idea a una herramienta funcional.", "Tell me about your workflow": "Cuéntame cómo trabajas", "Share the task, the tools involved, and what you’d like to improve.": "Comparte la tarea, las herramientas y lo que quieres mejorar.", "Define a practical solution": "Definimos una solución práctica", "We’ll discuss the scope, the important details, and a useful first version.": "Conversaremos sobre el alcance, los detalles y una primera versión útil.", "Build and refine": "Desarrollo y ajustes", "I’ll develop the solution and use your feedback to make it fit the way you work.": "Desarrollaré la solución y usaré tus comentarios para adaptarla a tu trabajo.", "I’m Andrés.": "Soy Andrés.", "I’m a Systems Engineering student in Colombia, available for remote work. I use Python and JavaScript to connect tools, automate repetitive tasks, and build chat-based assistants. I speak native Spanish and conversational English.": "Soy estudiante de Ingeniería de Sistemas en Colombia y trabajo de forma remota. Uso Python y JavaScript para conectar herramientas, automatizar tareas repetitivas y crear asistentes por chat. Hablo español nativo e inglés conversacional.", "Let’s talk about your workflow.": "Hablemos de tu trabajo.", "Tell me what task you want to automate, which tools you use, and what result you need.": "Cuéntame qué tarea quieres automatizar, qué herramientas usas y qué resultado necesitas.", "Email me": "Envíame un correo", "Copy email": "Copiar correo", "Email copied.": "Correo copiado.", "Select and copy the email address above.": "Selecciona y copia el correo que aparece arriba.", "Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.": "Verificación: 55 pruebas automáticas pasaron localmente en 1,60 segundos, sin llamadas a servicios de IA.", "Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.": "Verificación: 10 pruebas automáticas pasaron localmente en 8,48 segundos con páginas simuladas.", "Verification: 5 automated tests passed locally in 0.51 seconds.": "Verificación: 5 pruebas automáticas pasaron localmente en 0,51 segundos.", "Yes, show me the available times.": "Sí, muéstrame los horarios disponibles.", "There are two sample times. Which works for you?": "Hay dos horarios de ejemplo. ¿Cuál prefieres?", "I’ll take 10:30 AM.": "Prefiero las 10:30 a. m.", "I’ll take 3:00 PM.": "Prefiero las 3:00 p. m.", "Your sample appointment is confirmed for 10:30 AM.": "Tu cita de ejemplo está confirmada para las 10:30 a. m.", "Your sample appointment is confirmed for 3:00 PM.": "Tu cita de ejemplo está confirmada para las 3:00 p. m.", "Start over": "Volver a empezar", "Sample lead · ": "Prospecto de ejemplo · ", "Appointment inquiry": "Consulta de citas", "A clinic wants help managing bookings.": "Una clínica necesita ayuda para gestionar reservas.", "Lead follow-up inquiry": "Consulta sobre seguimiento de clientes", "An agency wants to organize new inquiries.": "Una agencia quiere organizar nuevas consultas.", "Invoice processing inquiry": "Consulta sobre procesamiento de facturas", "A business wants to organize invoice data.": "Una empresa quiere organizar datos de facturas.", "Inquiry received": "Consulta recibida", "Categorized": "Clasificada", "n8n webhook": "Webhook de n8n", "Make webhook": "Webhook de Make", "Record + notification": "Registro y notificación", "Example only. No external service was contacted.": "Solo ejemplo. No se contactó ningún servicio externo.", "Appointments": "Citas", "Lead capture": "Captación", "Documents": "Documentos"};
+  const translations = {"GitHub profile": "Perfil de GitHub", "INTERACTIVE DEMO": "DEMO INTERACTIVA", "Try the appointment assistant.": "Prueba el asistente de citas.", "Explore how a booking conversation can work, step by step.": "Explora paso a paso cómo funciona una conversación de reservas.", "Skip to content": "Saltar al contenido", "Services": "Servicios", "Projects": "Proyectos", "Contact": "Contacto", "Freelance developer · Colombia": "Desarrollador freelance · Colombia", "Automate the": "Automatiza", "work that matters.": "lo que importa.", "I build assistants and automations that capture leads, organize inquiries, and connect your tools.": "Creo asistentes y automatizaciones que captan clientes, organizan consultas y conectan tus herramientas.", "Discuss your project": "Hablemos de tu proyecto", "See my work": "Ver proyectos", "Interactive demo": "Demo interactiva", "About this bot": "Sobre este bot", "Appointment assistant": "Asistente de citas", "Hi, can I book a dental cleaning?": "Hola, ¿puedo agendar una limpieza dental?", "Of course! Would you like to see the sample appointment times?": "¡Claro! ¿Quieres ver los horarios de ejemplo?", "See available times": "Ver horarios disponibles", "Demo only. Appointment times are simulated.": "Demo con horarios simulados.", "What I can build for you": "Lo que puedo crear para ti", "Practical tools built around your workflow.": "Herramientas prácticas para tu forma de trabajar.", "Appointment assistants": "Asistentes de citas", "Help customers find a time and manage bookings through chat.": "Ayuda a tus clientes a encontrar horarios y gestionar reservas por chat.", "Web scraping & alerts": "Extracción web y alertas", "Collect information from public pages and send updates to Telegram.": "Recopila información de páginas públicas y envía novedades a Telegram.", "Lead capture & integrations": "Captación de clientes e integraciones", "Organize inquiries and connect your existing tools through APIs or webhooks.": "Organiza consultas y conecta tus herramientas mediante API o webhooks.", "See how it works": "Mira cómo funciona", "Recorded demonstrations use sample data.": "Las demostraciones usan datos de ejemplo.", "Interactive sample · Lead capture & integrations": "Demo interactiva · Captación e integraciones", "Turn inquiries into organized leads.": "Convierte consultas en prospectos organizados.", "A sample request is categorized, prepared for your records, and routed to a notification workflow.": "Una solicitud de ejemplo se clasifica y se prepara para un flujo de notificación.", "Choose a sample inquiry": "Elige una consulta de ejemplo", "A clinic needs appointment bookings": "Una clínica necesita gestionar citas", "An agency needs lead follow-up": "Una agencia necesita seguimiento de prospectos", "A business needs invoice processing": "Una empresa necesita procesar facturas", "Choose an example workflow": "Elige un flujo de ejemplo", "n8n workflow": "Flujo de n8n", "Make workflow": "Flujo de Make", "Custom webhook": "Webhook personalizado", "Run the sample": "Probar el ejemplo", "Browser simulation with sample data. No message is sent or stored.": "Simulación en el navegador. No se envían ni guardan datos.", "Workflow preview": "Vista previa del flujo", "Ready to try": "Listo para probar", "Select a sample inquiry to see how the workflow would process it.": "Selecciona una consulta para ver cómo se procesaría.", "Recorded booking and calendar demonstration.": "Grabación de una reserva con calendario.", "Appointment assistant · Sample workflow": "Asistente de citas · Flujo de ejemplo", "Help customers book a time": "Ayuda a tus clientes a reservar", "Problem.": "Problema.", "Built.": "Solución.", "Try it.": "Pruébalo.", "Watch.": "Video.", "Preview.": "Vista previa.", "Appointment questions and scheduling can take up a team's time.": "Las consultas y la programación de citas requieren tiempo del equipo.", "An assistant that checks availability and guides a booking in chat.": "Un asistente que consulta disponibilidad y guía la reserva por chat.", "The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.": "El video muestra otra demo de reservas. La muestra interactiva usa respuestas simuladas.", "Try the interactive sample": "Probar la demo interactiva", "View clinic bot code": "Ver código del bot de citas", "Recorded scraping and alert demonstration.": "Grabación de extracción y alertas.", "Web scraping & alerts · Sample workflow": "Extracción web y alertas · Flujo de ejemplo", "Turn updates into alerts": "Convierte novedades en alertas", "Checking public listings for relevant information takes repeated work.": "Revisar listados públicos requiere trabajo constante.", "A scraper and alert flow that collects public data and sends updates to Telegram.": "Un extractor recopila datos públicos y envía avisos a Telegram.", "The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.": "El video muestra un flujo de ejemplo. Mi radar freelance, por separado, filtra ofertas de Workana y las envía a Telegram.", "View scraper code": "Ver código del extractor", "Recorded PDF-to-spreadsheet demonstration.": "Grabación de PDF a hojas de cálculo.", "Documents & spreadsheets · Sample workflow": "Documentos y hojas de cálculo · Flujo de ejemplo", "Get document data into Excel": "Pasa datos de documentos a Excel", "Copying invoice details into a spreadsheet is repetitive.": "Copiar datos de facturas a una hoja de cálculo es repetitivo.", "A workflow that extracts invoice information and organizes it in a spreadsheet.": "Un flujo que extrae información de facturas y la organiza en una hoja de cálculo.", "The recorded demonstration follows sample invoices through the workflow.": "La grabación muestra facturas de ejemplo durante el proceso.", "View automation code": "Ver código de la automatización", "Sample route": "Ruta de ejemplo", "Nonstop": "Directo", "Compare dates and airlines · Get email alerts": "Compara fechas y aerolíneas · Recibe alertas", "Price monitoring · Personal project": "Monitoreo de precios · Proyecto personal", "Price monitoring & alerts": "Monitoreo de precios y alertas", "Comparing fares across dates and airlines requires regular checks.": "Comparar tarifas entre fechas y aerolíneas requiere revisiones frecuentes.", "A personal flight-price tracker compares published fares and sends email alerts when an option meets a configured budget. The same monitoring pattern can be adapted to business pricing.": "Un monitor personal compara tarifas publicadas y avisa por correo cuando se ajustan al presupuesto. Este patrón puede adaptarse a precios comerciales.", "The route shown is an illustration. The final fare must be checked before booking.": "La ruta es ilustrativa. El precio final se debe verificar antes de reservar.", "View tracker code": "Ver código del monitor", "More sample work": "Más ejemplos", "AI FAQ widget": "Asistente de preguntas frecuentes", "A recorded example of an assistant answering common questions.": "Grabación de un asistente que responde preguntas comunes.", "Teams answer the same questions repeatedly.": "Los equipos responden las mismas preguntas repetidamente.", "A web widget demonstrates answers to common questions.": "Un asistente web demuestra cómo responder preguntas frecuentes.", "View FAQ bot code": "Ver código del asistente", "Tell me about your project": "Cuéntame sobre tu proyecto", "Frequently asked questions": "Preguntas frecuentes", "Before we get started.": "Antes de empezar.", "What do you need to provide an estimate?": "¿Qué necesitas para darme una cotización?", "A description of the task, the tools you use, the outcome you need, and any relevant timeline or budget. We can clarify the details together.": "Una descripción de la tarea, las herramientas, el resultado deseado y cualquier plazo o presupuesto. Podemos aclarar los detalles juntos.", "Can you work with my existing tools?": "¿Puedes trabajar con mis herramientas actuales?", "We can review the tools you use and whether they provide an API or another suitable integration. The approach depends on their capabilities and access.": "Podemos revisar si tus herramientas ofrecen una API u otra integración adecuada. Depende de sus capacidades y acceso.", "Can I start with a small project?": "¿Puedo comenzar con un proyecto pequeño?", "Yes. We can discuss a focused first version and decide what makes sense to build next.": "Sí. Podemos definir una primera versión concreta y decidir qué construir después.", "Working together": "Trabajemos juntos", "From idea to working tool.": "De la idea a una herramienta funcional.", "Tell me about your workflow": "Cuéntame cómo trabajas", "Share the task, the tools involved, and what you’d like to improve.": "Comparte la tarea, las herramientas y lo que quieres mejorar.", "Define a practical solution": "Definimos una solución práctica", "We’ll discuss the scope, the important details, and a useful first version.": "Conversaremos sobre el alcance, los detalles y una primera versión útil.", "Build and refine": "Desarrollo y ajustes", "I’ll develop the solution and use your feedback to make it fit the way you work.": "Desarrollaré la solución y usaré tus comentarios para adaptarla a tu trabajo.", "I’m Andrés.": "Soy Andrés.", "I’m a Systems Engineering student in Colombia, available for remote work. I use Python and JavaScript to connect tools, automate repetitive tasks, and build chat-based assistants. I speak native Spanish and conversational English.": "Soy estudiante de Ingeniería de Sistemas en Colombia y trabajo de forma remota. Uso Python y JavaScript para conectar herramientas, automatizar tareas repetitivas y crear asistentes por chat. Hablo español nativo e inglés conversacional.", "Let’s talk about your workflow.": "Hablemos de tu trabajo.", "Tell me what task you want to automate, which tools you use, and what result you need.": "Cuéntame qué tarea quieres automatizar, qué herramientas usas y qué resultado necesitas.", "Email me": "Envíame un correo", "Copy email": "Copiar correo", "Email copied.": "Correo copiado.", "Select and copy the email address above.": "Selecciona y copia el correo que aparece arriba.", "Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.": "Verificación: 55 pruebas automáticas pasaron localmente en 1,60 segundos, sin llamadas a servicios de IA.", "Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.": "Verificación: 10 pruebas automáticas pasaron localmente en 8,48 segundos con páginas simuladas.", "Verification: 5 automated tests passed locally in 0.51 seconds.": "Verificación: 5 pruebas automáticas pasaron localmente en 0,51 segundos.", "Yes, show me the available times.": "Sí, muéstrame los horarios disponibles.", "There are two sample times. Which works for you?": "Hay dos horarios de ejemplo. ¿Cuál prefieres?", "I’ll take 10:30 AM.": "Prefiero las 10:30 a. m.", "I’ll take 3:00 PM.": "Prefiero las 3:00 p. m.", "Your sample appointment is confirmed for 10:30 AM.": "Tu cita de ejemplo está confirmada para las 10:30 a. m.", "Your sample appointment is confirmed for 3:00 PM.": "Tu cita de ejemplo está confirmada para las 3:00 p. m.", "Start over": "Volver a empezar", "Sample lead · ": "Prospecto de ejemplo · ", "Appointment inquiry": "Consulta de citas", "A clinic wants help managing bookings.": "Una clínica necesita ayuda para gestionar reservas.", "Lead follow-up inquiry": "Consulta sobre seguimiento de clientes", "An agency wants to organize new inquiries.": "Una agencia quiere organizar nuevas consultas.", "Invoice processing inquiry": "Consulta sobre procesamiento de facturas", "A business wants to organize invoice data.": "Una empresa quiere organizar datos de facturas.", "Inquiry received": "Consulta recibida", "Categorized": "Clasificada", "n8n webhook": "Webhook de n8n", "Make webhook": "Webhook de Make", "Record + notification": "Registro y notificación", "Example only. No external service was contacted.": "Solo ejemplo. No se contactó ningún servicio externo.", "Appointments": "Citas", "Lead capture": "Captación", "Documents": "Documentos"};
   const originalText = new WeakMap();
   let currentLanguage = "en";
   const languageButton = document.querySelector("#language-toggle");
