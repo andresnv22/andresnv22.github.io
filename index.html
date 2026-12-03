@@ -426,7 +426,8 @@ nav a:hover { background: #dce2d6; }
 .stage {
   background: #c9e76d; border: 1px solid #526334; border-radius: 3px;
   color: #1e2a1a; padding: clamp(18px, 2.6vw, 32px);
-  box-shadow: 12px 12px 0 #243329; transform: none;
+  box-shadow: 12px 12px 0 #243329;
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 }
 .stage::before, .stage::after { display: none; }
 .stage .chat { transform: none; }
@@ -510,7 +511,7 @@ nav a:hover { background: #dce2d6; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .preview, .lead-lab .lab-result { transform: none !important; }
+  .stage, .preview, .lead-lab .lab-result { transform: none !important; }
 }
 
 
