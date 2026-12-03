@@ -254,6 +254,76 @@ nav a { color: #43534d; font-size: .92rem; }
   nav { flex: 1 0 100%; }
 }
 
+
+/* Dark violet visual direction */
+:root {
+  color-scheme: dark;
+  --paper: #0c0a12;
+  --ink: #f3f1f8;
+  --muted: #b5b0c2;
+  --line: #302a3d;
+  --forest: #171122;
+  --lime: #d2bcff;
+}
+body { background: radial-gradient(ellipse 800px 600px at 76% 300px, #38215c88, transparent 75%), #0c0a12; }
+.header { border-color: #342c41; }
+.brand { color: #f6f2ff; }
+.monogram { background: #c2a5ff; color: #1a1230; }
+nav a { color: #c4bece; }
+nav a:hover { background: #272033; }
+.language-toggle { color: #eee8f8; background: #18131f; border-color: #494052; }
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; z-index: -1; right: 4%; top: 17%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #a379fd50, #633ab11f 45%, transparent 70%); filter: blur(25px); pointer-events: none; }
+.hero h1 { color: #f7f4fc; }
+.hero h1 span { color: #c7a9ff; }
+.eyebrow { color: #b8abca; }
+.button { background: #d3bdff; color: #1c1230; border-color: transparent; }
+.button:hover { background: #e6d9ff; }
+.button.secondary { background: #18141f; color: #f1eafd; border-color: #554967; }
+.button.secondary:hover { background: #282033; }
+.stage { background: radial-gradient(ellipse at 80% 0%, #663d9f, transparent 65%), #221631; border-color: #72539a; box-shadow: 0 30px 70px -30px #10051e, 0 0 70px #8e58dd22; }
+.stage-label { color: #eee7f8; }
+.stage-label > span::before { background: #d6bcff; box-shadow: 0 0 0 4px #d6bcff29; }
+.chat { background: #f3eff8; color: #20172d; }
+.chat-head { border-color: #ddd2e7; }
+.chat-avatar { background: #e2d5f3; color: #42286a; }
+.message { background: #e6deed; }
+.message.you { background: #d8c7f0; }
+.chat-actions button { background: white; border-color: #a894b9; color: #392447; }
+.chat-actions button:hover { background: #eee7f7; }
+.stage-foot { color: #e0d2ef; }
+.services, .section { border-color: #342c41; }
+.service-list li { background: linear-gradient(145deg, #211a2b, #15121c); border-color: #3d324c; box-shadow: 0 15px 30px #0003; }
+.service-list p, .process p, .more-work p:not(.eyebrow), .faq p { color: #bdb3c9; }
+.lead-lab { background: radial-gradient(ellipse at top left, #4d2b77, transparent 65%), #171220; border: 1px solid #513a6b; box-shadow: 0 24px 55px #0005; }
+.lead-lab h3 { color: #f6efff; }
+.lead-lab p { color: #ded3eb; }
+.lead-lab .button, .footer .button { background: #d3bdff; color: #1c1230; }
+.lead-lab .button:hover, .footer .button:hover { background: #e6d9ff; }
+.lab-result { background: #f2ecfa; color: #261932; }
+.lab-result p { color: #554a5e; }
+.lab-result .eyebrow { color: #62506f; }
+.lab-flow span { background: #e0d2ef; color: #402852; }
+.lab-form select { color-scheme: light; background: #fff; color: #241730; border-color: #b7a8c4; }
+.case { background: #18141f; border-color: #3a3046; box-shadow: 0 18px 42px #0004; }
+.case-art, .case:nth-of-type(2) .case-art, .case:nth-of-type(3) .case-art { background: radial-gradient(ellipse at 75% 25%, #7352a080, transparent 65%), #292035; }
+.case-media > p { color: #e0d5ec; }
+.case-body > p:not(.eyebrow), .case details p, .about p:not(.eyebrow) { color: #beb4c9; }
+.case-note strong { color: #f0e9f8; }
+.tags li { background: #251d30; border-color: #493953; color: #dfd2eb; }
+.preview { background: #f0ebf5; color: #231b2e; border-color: #cbbdda; }
+.preview .eyebrow { color: #675574; }
+.preview-status { color: #39234d; background: #e0d1f0; }
+.preview > p:last-child, .route small { color: #5f536a; }
+.route-line { color: #5f536a; }
+.lab-note { color: inherit; }
+.more-work video, .case-media video { background: #21172d; }
+.footer { background: radial-gradient(ellipse at right top, #573580, transparent 65%), #1b1327; border: 1px solid #493659; border-bottom: 0; }
+.footer p { color: #d6cbdf; }
+.footer .button.secondary { color: #eee6f6; border-color: #ab98ba; background: transparent; }
+.footer .button.secondary:hover { color: #21132e; background: #e8d8fb; }
+:focus-visible { outline-color: #c6a3ff; }
+
 </style>
 </head>
 <body id="home">
