@@ -35,6 +35,7 @@ p { line-height: 1.6; }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 22px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; text-decoration: none; font-weight: 750; }
 .monogram { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--lime); background: var(--forest); font-size: .77rem; letter-spacing: -.03em; }
+.language-toggle { min-width:44px; min-height:44px; border:1px solid #8c9a90; border-radius:99px; background:transparent; font-weight:700; }
 nav { display: flex; gap: 3px; }
 nav a { display: flex; align-items: center; min-height: 44px; padding-inline: clamp(8px, 1.5vw, 17px); border-radius: 99px; text-decoration: none; font-weight: 650; }
 nav a:hover { background: #e5ecdc; }
@@ -150,6 +151,8 @@ details p { padding-bottom: 10px; }
 .about .tags { margin-bottom: 0; }
 .footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 16px; background: radial-gradient(ellipse at 100% 0%, #39694c, transparent 75%), var(--forest); color: #fff; border-radius: var(--radius) var(--radius) 0 0; padding: clamp(24px, 5vw, 52px); }
 .footer h2 { font-size: clamp(1.8rem, 4vw, 3.4rem); letter-spacing: -.06em; line-height: 1; margin-bottom: 10px; }
+.footer .button.secondary { color: #fff; border-color: #b7c9ba; }
+.footer .button.secondary:hover { color: #17241f; }
 .footer p { color: #dce9df; max-width: 46ch; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; }
 @media (max-width: 900px) {
@@ -166,7 +169,7 @@ details p { padding-bottom: 10px; }
   .section-head { display: block; }
   .case-art { min-height: 178px; }
 }
-@media (max-width: 410px) {
+@media (max-width: 600px) {
   .header { flex-wrap: wrap; padding-block: 12px; gap: 6px 18px; }
   nav a { font-size: .88rem; }
 }
@@ -194,7 +197,7 @@ details p { padding-bottom: 10px; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap header">
   <a class="brand" href="#home"><span class="monogram" aria-hidden="true">AN</span> Andrés Núñez</a>
-  <nav aria-label="Main navigation"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button type="button" id="language-toggle" class="language-toggle" aria-label="Cambiar idioma a español">ES</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="hero-heading">
@@ -274,7 +277,7 @@ details p { padding-bottom: 10px; }
         <p class="case-note"><strong>Built.</strong> An assistant that checks availability and guides a booking in chat.</p>
         <p class="case-note"><strong>Try it.</strong> The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.</p>
         <ul class="tags" aria-label="Appointment assistant technologies"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Gemini / Claude</li></ul>
-        <a class="text-link" href="#demo">Try the interactive sample</a> · <a class="text-link" href="https://github.com/andresnv22/clinica-bot">View clinic bot code</a>
+        <p class="case-note metric">Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.</p><a class="text-link" href="#demo">Try the interactive sample</a> · <a class="text-link" href="https://github.com/andresnv22/clinica-bot">View clinic bot code</a>
       </div>
     </article>
     <article class="case">
@@ -292,7 +295,7 @@ details p { padding-bottom: 10px; }
         <p class="case-note"><strong>Built.</strong> A scraper and alert flow that collects public data and sends updates to Telegram.</p>
         <p class="case-note"><strong>Watch.</strong> The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>Playwright</li><li>Telegram</li></ul>
-        <a class="text-link" href="https://github.com/andresnv22/web-scraper-demo">View scraper code</a>
+        <p class="case-note metric">Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.</p><a class="text-link" href="https://github.com/andresnv22/web-scraper-demo">View scraper code</a>
       </div>
     </article>
     <article class="case">
@@ -310,7 +313,7 @@ details p { padding-bottom: 10px; }
         <p class="case-note"><strong>Built.</strong> A workflow that extracts invoice information and organizes it in a spreadsheet.</p>
         <p class="case-note"><strong>Watch.</strong> The recorded demonstration follows sample invoices through the workflow.</p>
         <ul class="tags" aria-label="Technologies"><li>Python</li><li>PDF</li><li>Excel</li></ul>
-        <a class="text-link" href="https://github.com/andresnv22/correos-excel-bot">View automation code</a>
+        <p class="case-note metric">Verification: 5 automated tests passed locally in 0.51 seconds.</p><a class="text-link" href="https://github.com/andresnv22/correos-excel-bot">View automation code</a>
       </div>
     </article>
     <article class="case">
@@ -375,6 +378,47 @@ details p { padding-bottom: 10px; }
   </footer>
 </main>
 <script>
+  const translations = {"GitHub profile": "Perfil de GitHub", "Skip to content": "Saltar al contenido", "Services": "Servicios", "Projects": "Proyectos", "Contact": "Contacto", "Freelance developer · Colombia": "Desarrollador freelance · Colombia", "Automate the": "Automatiza", "work that matters.": "lo que importa.", "I build assistants and automations that capture leads, organize inquiries, and connect your tools.": "Creo asistentes y automatizaciones que captan clientes, organizan consultas y conectan tus herramientas.", "Discuss your project": "Hablemos de tu proyecto", "See my work": "Ver proyectos", "Interactive demo": "Demo interactiva", "About this bot": "Sobre este bot", "Appointment assistant": "Asistente de citas", "Hi, can I book a dental cleaning?": "Hola, ¿puedo agendar una limpieza dental?", "Of course! Would you like to see the sample appointment times?": "¡Claro! ¿Quieres ver los horarios de ejemplo?", "See available times": "Ver horarios disponibles", "Demo only. Appointment times are simulated.": "Demo con horarios simulados.", "What I can build for you": "Lo que puedo crear para ti", "Practical tools built around your workflow.": "Herramientas prácticas para tu forma de trabajar.", "Appointment assistants": "Asistentes de citas", "Help customers find a time and manage bookings through chat.": "Ayuda a tus clientes a encontrar horarios y gestionar reservas por chat.", "Web scraping & alerts": "Extracción web y alertas", "Collect information from public pages and send updates to Telegram.": "Recopila información de páginas públicas y envía novedades a Telegram.", "Lead capture & integrations": "Captación de clientes e integraciones", "Organize inquiries and connect your existing tools through APIs or webhooks.": "Organiza consultas y conecta tus herramientas mediante API o webhooks.", "See how it works": "Mira cómo funciona", "Recorded demonstrations use sample data.": "Las demostraciones usan datos de ejemplo.", "Interactive sample · Lead capture & integrations": "Demo interactiva · Captación e integraciones", "Turn inquiries into organized leads.": "Convierte consultas en prospectos organizados.", "A sample request is categorized, prepared for your records, and routed to a notification workflow.": "Una solicitud de ejemplo se clasifica y se prepara para un flujo de notificación.", "Choose a sample inquiry": "Elige una consulta de ejemplo", "A clinic needs appointment bookings": "Una clínica necesita gestionar citas", "An agency needs lead follow-up": "Una agencia necesita seguimiento de prospectos", "A business needs invoice processing": "Una empresa necesita procesar facturas", "Choose an example workflow": "Elige un flujo de ejemplo", "n8n workflow": "Flujo de n8n", "Make workflow": "Flujo de Make", "Custom webhook": "Webhook personalizado", "Run the sample": "Probar el ejemplo", "Browser simulation with sample data. No message is sent or stored.": "Simulación en el navegador. No se envían ni guardan datos.", "Workflow preview": "Vista previa del flujo", "Ready to try": "Listo para probar", "Select a sample inquiry to see how the workflow would process it.": "Selecciona una consulta para ver cómo se procesaría.", "Recorded booking and calendar demonstration.": "Grabación de una reserva con calendario.", "Appointment assistant · Sample workflow": "Asistente de citas · Flujo de ejemplo", "Help customers book a time": "Ayuda a tus clientes a reservar", "Problem.": "Problema.", "Built.": "Solución.", "Try it.": "Pruébalo.", "Watch.": "Video.", "Preview.": "Vista previa.", "Appointment questions and scheduling can take up a team's time.": "Las consultas y la programación de citas requieren tiempo del equipo.", "An assistant that checks availability and guides a booking in chat.": "Un asistente que consulta disponibilidad y guía la reserva por chat.", "The video shows a separate calendar booking demonstration. The interactive sample above uses simulated responses.": "El video muestra otra demo de reservas. La muestra interactiva usa respuestas simuladas.", "Try the interactive sample": "Probar la demo interactiva", "View clinic bot code": "Ver código del bot de citas", "Recorded scraping and alert demonstration.": "Grabación de extracción y alertas.", "Web scraping & alerts · Sample workflow": "Extracción web y alertas · Flujo de ejemplo", "Turn updates into alerts": "Convierte novedades en alertas", "Checking public listings for relevant information takes repeated work.": "Revisar listados públicos requiere trabajo constante.", "A scraper and alert flow that collects public data and sends updates to Telegram.": "Un extractor recopila datos públicos y envía avisos a Telegram.", "The video shows a sample scraping workflow. My separate freelance radar filters Workana listings and sends them to Telegram.": "El video muestra un flujo de ejemplo. Mi radar freelance, por separado, filtra ofertas de Workana y las envía a Telegram.", "View scraper code": "Ver código del extractor", "Recorded PDF-to-spreadsheet demonstration.": "Grabación de PDF a hojas de cálculo.", "Documents & spreadsheets · Sample workflow": "Documentos y hojas de cálculo · Flujo de ejemplo", "Get document data into Excel": "Pasa datos de documentos a Excel", "Copying invoice details into a spreadsheet is repetitive.": "Copiar datos de facturas a una hoja de cálculo es repetitivo.", "A workflow that extracts invoice information and organizes it in a spreadsheet.": "Un flujo que extrae información de facturas y la organiza en una hoja de cálculo.", "The recorded demonstration follows sample invoices through the workflow.": "La grabación muestra facturas de ejemplo durante el proceso.", "View automation code": "Ver código de la automatización", "Sample route": "Ruta de ejemplo", "Nonstop": "Directo", "Compare dates and airlines · Get email alerts": "Compara fechas y aerolíneas · Recibe alertas", "Price monitoring · Personal project": "Monitoreo de precios · Proyecto personal", "Price monitoring & alerts": "Monitoreo de precios y alertas", "Comparing fares across dates and airlines requires regular checks.": "Comparar tarifas entre fechas y aerolíneas requiere revisiones frecuentes.", "A personal flight-price tracker compares published fares and sends email alerts when an option meets a configured budget. The same monitoring pattern can be adapted to business pricing.": "Un monitor personal compara tarifas publicadas y avisa por correo cuando se ajustan al presupuesto. Este patrón puede adaptarse a precios comerciales.", "The route shown is an illustration. The final fare must be checked before booking.": "La ruta es ilustrativa. El precio final se debe verificar antes de reservar.", "View tracker code": "Ver código del monitor", "More sample work": "Más ejemplos", "AI FAQ widget": "Asistente de preguntas frecuentes", "A recorded example of an assistant answering common questions.": "Grabación de un asistente que responde preguntas comunes.", "Teams answer the same questions repeatedly.": "Los equipos responden las mismas preguntas repetidamente.", "A web widget demonstrates answers to common questions.": "Un asistente web demuestra cómo responder preguntas frecuentes.", "View FAQ bot code": "Ver código del asistente", "Tell me about your project": "Cuéntame sobre tu proyecto", "Frequently asked questions": "Preguntas frecuentes", "Before we get started.": "Antes de empezar.", "What do you need to provide an estimate?": "¿Qué necesitas para darme una cotización?", "A description of the task, the tools you use, the outcome you need, and any relevant timeline or budget. We can clarify the details together.": "Una descripción de la tarea, las herramientas, el resultado deseado y cualquier plazo o presupuesto. Podemos aclarar los detalles juntos.", "Can you work with my existing tools?": "¿Puedes trabajar con mis herramientas actuales?", "We can review the tools you use and whether they provide an API or another suitable integration. The approach depends on their capabilities and access.": "Podemos revisar si tus herramientas ofrecen una API u otra integración adecuada. Depende de sus capacidades y acceso.", "Can I start with a small project?": "¿Puedo comenzar con un proyecto pequeño?", "Yes. We can discuss a focused first version and decide what makes sense to build next.": "Sí. Podemos definir una primera versión concreta y decidir qué construir después.", "Working together": "Trabajemos juntos", "From idea to working tool.": "De la idea a una herramienta funcional.", "Tell me about your workflow": "Cuéntame cómo trabajas", "Share the task, the tools involved, and what you’d like to improve.": "Comparte la tarea, las herramientas y lo que quieres mejorar.", "Define a practical solution": "Definimos una solución práctica", "We’ll discuss the scope, the important details, and a useful first version.": "Conversaremos sobre el alcance, los detalles y una primera versión útil.", "Build and refine": "Desarrollo y ajustes", "I’ll develop the solution and use your feedback to make it fit the way you work.": "Desarrollaré la solución y usaré tus comentarios para adaptarla a tu trabajo.", "I’m Andrés.": "Soy Andrés.", "I’m a Systems Engineering student in Colombia, available for remote work. I use Python and JavaScript to connect tools, automate repetitive tasks, and build chat-based assistants. I speak native Spanish and conversational English.": "Soy estudiante de Ingeniería de Sistemas en Colombia y trabajo de forma remota. Uso Python y JavaScript para conectar herramientas, automatizar tareas repetitivas y crear asistentes por chat. Hablo español nativo e inglés conversacional.", "Let’s talk about your workflow.": "Hablemos de tu trabajo.", "Tell me what task you want to automate, which tools you use, and what result you need.": "Cuéntame qué tarea quieres automatizar, qué herramientas usas y qué resultado necesitas.", "Email me": "Envíame un correo", "Copy email": "Copiar correo", "Email copied.": "Correo copiado.", "Select and copy the email address above.": "Selecciona y copia el correo que aparece arriba.", "Verification: 55 automated tests passed locally in 1.60 seconds. Tests do not call AI services.": "Verificación: 55 pruebas automáticas pasaron localmente en 1,60 segundos, sin llamadas a servicios de IA.", "Verification: 10 automated tests passed locally in 8.48 seconds using simulated pages.": "Verificación: 10 pruebas automáticas pasaron localmente en 8,48 segundos con páginas simuladas.", "Verification: 5 automated tests passed locally in 0.51 seconds.": "Verificación: 5 pruebas automáticas pasaron localmente en 0,51 segundos.", "Yes, show me the available times.": "Sí, muéstrame los horarios disponibles.", "There are two sample times. Which works for you?": "Hay dos horarios de ejemplo. ¿Cuál prefieres?", "I’ll take 10:30 AM.": "Prefiero las 10:30 a. m.", "I’ll take 3:00 PM.": "Prefiero las 3:00 p. m.", "Your sample appointment is confirmed for 10:30 AM.": "Tu cita de ejemplo está confirmada para las 10:30 a. m.", "Your sample appointment is confirmed for 3:00 PM.": "Tu cita de ejemplo está confirmada para las 3:00 p. m.", "Start over": "Volver a empezar", "Sample lead · ": "Prospecto de ejemplo · ", "Appointment inquiry": "Consulta de citas", "A clinic wants help managing bookings.": "Una clínica necesita ayuda para gestionar reservas.", "Lead follow-up inquiry": "Consulta sobre seguimiento de clientes", "An agency wants to organize new inquiries.": "Una agencia quiere organizar nuevas consultas.", "Invoice processing inquiry": "Consulta sobre procesamiento de facturas", "A business wants to organize invoice data.": "Una empresa quiere organizar datos de facturas.", "Inquiry received": "Consulta recibida", "Categorized": "Clasificada", "n8n webhook": "Webhook de n8n", "Make webhook": "Webhook de Make", "Record + notification": "Registro y notificación", "Example only. No external service was contacted.": "Solo ejemplo. No se contactó ningún servicio externo.", "Appointments": "Citas", "Lead capture": "Captación", "Documents": "Documentos"};
+  const originalText = new WeakMap();
+  let currentLanguage = "en";
+  const languageButton = document.querySelector("#language-toggle");
+
+  function translatePage() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest("script, style, #language-toggle")) continue;
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const original = originalText.get(node);
+      const trimmed = original.trim();
+      let translated = translations[trimmed];
+      if (!translated && trimmed.startsWith("Sample lead · ")) {
+        const category = trimmed.slice("Sample lead · ".length);
+        translated = "Prospecto de ejemplo · " + (translations[category] || category);
+      }
+      node.nodeValue = currentLanguage === "es" && translated
+        ? original.replace(trimmed, translated) : original;
+    }
+    document.documentElement.lang = currentLanguage;
+    document.querySelector("nav").setAttribute("aria-label", currentLanguage === "es" ? "Navegación principal" : "Main navigation");
+    document.querySelectorAll("video").forEach((video) => {
+      if (!video.dataset.labelEn) video.dataset.labelEn = video.getAttribute("aria-label");
+      const labels = {
+        "Recorded appointment assistant demo": "Grabación del asistente de citas",
+        "Recorded web scraping and Telegram alerts demo": "Grabación de extracción web y alertas de Telegram",
+        "Recorded PDF to Excel automation demo": "Grabación de automatización de PDF a Excel",
+        "Recorded AI FAQ widget demonstration": "Grabación del asistente de preguntas frecuentes"
+      };
+      video.setAttribute("aria-label", currentLanguage === "es" ? (labels[video.dataset.labelEn] || video.dataset.labelEn) : video.dataset.labelEn);
+    });
+    languageButton.textContent = currentLanguage === "en" ? "ES" : "EN";
+    languageButton.setAttribute("aria-label", currentLanguage === "en" ? "Cambiar idioma a español" : "Switch language to English");
+  }
+  languageButton.addEventListener("click", () => {
+    currentLanguage = currentLanguage === "en" ? "es" : "en";
+    translatePage();
+  });
+
   const leadForm = document.querySelector("#lead-form");
   const leadResult = document.querySelector("#lead-result");
   const samples = {
@@ -406,6 +450,7 @@ details p { padding-bottom: 10px; }
     note.className = "lab-note";
     note.textContent = "Example only. No external service was contacted.";
     leadResult.append(label, title, description, flow, note);
+    translatePage();
   });
 
   document.querySelector("#copy-email").addEventListener("click", async () => {
@@ -416,6 +461,7 @@ details p { padding-bottom: 10px; }
     } catch {
       status.textContent = "Select and copy the email address above.";
     }
+    translatePage();
   });
 
   const scenarios = {
@@ -486,6 +532,7 @@ details p { padding-bottom: 10px; }
       return option;
     });
     chatActions.replaceChildren(...buttons);
+    translatePage();
     buttons[0].focus({ preventScroll: true });
   });
 </script>
